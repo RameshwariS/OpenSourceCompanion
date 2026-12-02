@@ -116,16 +116,6 @@ sequenceDiagram
 | Testing | Vitest, Supertest, mongodb-memory-server, React Testing Library |
 | DevOps | Docker, Docker Compose, nginx, GitHub Actions |
 
-## Screenshots
-
-| Dashboard | Explore issues |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Issues](docs/screenshots/issues.png) |
-
-| Contribution board | Profile |
-|---|---|
-| ![Board](docs/screenshots/board.png) | ![Profile](docs/screenshots/profile.png) |
-
 ## API documentation
 
 Base URL: `/api`. All responses use one shape:

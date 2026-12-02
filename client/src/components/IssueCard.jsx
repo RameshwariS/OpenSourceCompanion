@@ -39,8 +39,8 @@ export default function IssueCard({ issue, actions }) {
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
         {issue.language && <span>{issue.language}</span>}
-        <span title="Repository stars">★ {formatNumber(issue.stars)}</span>
-        <span>💬 {issue.commentsCount}</span>
+        <span>{formatNumber(issue.stars)} repo stars</span>
+        <span>{issue.commentsCount} {issue.commentsCount === 1 ? 'comment' : 'comments'}</span>
         <span>Created {timeAgo(issue.createdAt)}</span>
         <span>Updated {timeAgo(issue.updatedAt)}</span>
       </div>

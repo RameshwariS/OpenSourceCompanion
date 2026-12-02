@@ -36,9 +36,9 @@ export default function ProjectCard({ project }) {
 
       <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
         {project.language && <dd>{project.language}</dd>}
-        <dd title="Stars">★ {formatNumber(project.stars)}</dd>
-        <dd title="Contributors">👥 {formatNumber(project.contributorsCount)}</dd>
-        <dd title="Open beginner-friendly issues">🌱 {project.beginnerIssueCount} beginner</dd>
+        <dd>{formatNumber(project.stars)} stars</dd>
+        <dd>{formatNumber(project.contributorsCount)} contributors</dd>
+        <dd>{project.beginnerIssueCount} open beginner issues</dd>
       </dl>
 
       <div className="mt-auto flex items-center justify-between pt-4">

@@ -31,7 +31,7 @@ export default function DashboardPage() {
 
   return (
     <section className="mx-auto max-w-4xl">
-      <h1 className="text-2xl font-bold tracking-tight">Welcome back, {user.name} 👋</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Welcome back, {user.name}</h1>
 
       {oauthError && (
         <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{oauthError}</p>

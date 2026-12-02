@@ -25,7 +25,7 @@ export default function BookmarkButton({ issue }) {
           : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
       }`}
     >
-      {bookmarked ? '★ Bookmarked' : '☆ Bookmark'}
+      {bookmarked ? 'Bookmarked' : 'Bookmark'}
     </button>
   );
 }

@@ -4,37 +4,31 @@ import { apiUrl } from '../api/client';
 
 const FEATURES = [
   {
-    icon: '🔍',
     title: 'Discover Issues',
     description:
       'Browse curated "good first issue" and "help wanted" tickets across thousands of repos, filtered by language, difficulty, and topic.',
   },
   {
-    icon: '📌',
     title: 'Bookmark & Track',
     description:
       'Save issues you want to tackle and log your contributions — PRs, reviews, and comments — all in one place.',
   },
   {
-    icon: '🏢',
     title: 'Follow Organisations',
     description:
       'Subscribe to the GitHub orgs you care about and get notified the moment a new beginner-friendly issue lands.',
   },
   {
-    icon: '📊',
     title: 'Visualise Progress',
     description:
       'Activity heatmaps, language breakdowns, and contribution streaks show how far you have come at a glance.',
   },
   {
-    icon: '🤝',
     title: 'Personalised Recommendations',
     description:
       'The engine matches open issues to your language preferences, skill level, and past contributions.',
   },
   {
-    icon: '🔔',
     title: 'Real-time Notifications',
     description:
       'WebSocket-powered alerts keep you in the loop when issues are updated or your followed orgs post new work.',
@@ -56,13 +50,11 @@ export default function HomePage() {
       {/* ── Hero ── */}
       <section className="mx-auto flex max-w-3xl flex-col items-center gap-6 pt-16 text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-sm font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-400">
-          🌱 Open Source Companion
+          Open Source Companion
         </span>
 
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-          Land your first{' '}
-          <span className="text-emerald-500">open-source contribution</span>
-          <br className="hidden sm:block" /> — without the guesswork.
+          Find beginner-friendly open-source issues and track your contributions
         </h1>
 
         <p className="max-w-xl text-lg text-slate-600 dark:text-slate-400">
@@ -108,7 +100,6 @@ export default function HomePage() {
               key={f.title}
               className="rounded-xl border border-slate-200 p-6 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors"
             >
-              <div className="mb-3 text-3xl">{f.icon}</div>
               <h3 className="mb-1 font-semibold">{f.title}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400">{f.description}</p>
             </div>

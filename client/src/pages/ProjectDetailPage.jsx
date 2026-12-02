@@ -131,7 +131,7 @@ export default function ProjectDetailPage() {
 
       <h2 className="mt-8 text-lg font-semibold">Project information</h2>
       <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Fact label="Stars">★ {formatNumber(project.stars)}</Fact>
+        <Fact label="Stars">{formatNumber(project.stars)}</Fact>
         <Fact label="Forks">{formatNumber(project.forks)}</Fact>
         <Fact label="Contributors">{formatNumber(project.contributorsCount)}</Fact>
         <Fact label="License">{project.license ?? '–'}</Fact>

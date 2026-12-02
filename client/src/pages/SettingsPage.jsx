@@ -26,7 +26,12 @@ export default function SettingsPage() {
   const [model, setModel] = useLocalState('gpt-4o-mini');
   const [keyStatus, setKeyStatus] = useLocalState({ configured: false });
   const [aiMessage, setAiMessage] = useLocalState('');
-  useEffect(() => { aiApi.getAIKey().then(setKeyStatus).catch(() => {}); }, [setKeyStatus]);
+  useEffect(() => {
+    aiApi.getAIKey().then(setKeyStatus).catch((err) => {
+      console.error('Failed to load AI key status', err);
+      setAiMessage(err.response?.data?.message || 'Could not check whether an AI key is saved. Reload to try again.');
+    });
+  }, [setKeyStatus, setAiMessage]);
   async function saveLLMKey(e) {
     e.preventDefault(); setAiMessage('');
     try { setKeyStatus(await aiApi.saveAIKey({ provider, model, apiKey: aiKey })); setAiKey(''); setAiMessage('Key validated and saved.'); }

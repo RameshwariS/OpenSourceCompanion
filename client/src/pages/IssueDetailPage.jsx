@@ -78,14 +78,14 @@ export default function IssueDetailPage() {
         </a>
       </p>
       <h1 className="mt-1 text-2xl font-bold tracking-tight">
-        {issue.title} <span className="font-normal text-slate-500">#{issue.number}</span>
+        {issue.title} <span className="font-normal">#{issue.number}</span>
       </h1>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
         <DifficultyBadge difficulty={issue.difficulty} />
         <span className="capitalize">{issue.state}</span>
         {issue.language && <span>{issue.language}</span>}
-        <span>★ {formatNumber(issue.stars)}</span>
+        <span>{formatNumber(issue.stars)} stars</span>
         <span>
           by{' '}
           <a href={`https://github.com/${issue.author.login}`} target="_blank" rel="noopener noreferrer" className="hover:underline">

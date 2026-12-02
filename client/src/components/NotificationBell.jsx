@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMarkAllRead, useMarkRead, useNotificationSocket, useNotifications } from '../hooks/useNotifications';
 import { timeAgo } from '../utils/format';
+import { BellIcon } from './icons';
 
 export default function NotificationBell() {
   useNotificationSocket();
@@ -44,9 +45,9 @@ export default function NotificationBell() {
         onClick={() => setOpen((v) => !v)}
         aria-label={`Notifications (${unread} unread)`}
         aria-expanded={open}
-        className="relative rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+        className="relative flex items-center rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
       >
-        🔔
+        <BellIcon />
         {unread > 0 && (
           <span className="absolute -right-1.5 -top-1.5 min-w-[1.25rem] rounded-full bg-emerald-600 px-1 text-center text-xs font-medium text-white">
             {unread > 99 ? '99+' : unread}
