@@ -1,12 +1,35 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiUrl } from '../api/client';
+import Seo, { SITE_ORIGIN } from '../components/Seo';
+
+const HOME_TITLE = 'OpenSourceCompanion - Discover Open Source Issues and Start Contributing';
+const HOME_DESCRIPTION = 'Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion.';
+
+const HOME_SCHEMA = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'OpenSourceCompanion',
+    url: `${SITE_ORIGIN}/`,
+    description: HOME_DESCRIPTION,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'OpenSourceCompanion',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: `${SITE_ORIGIN}/`,
+    description: 'A platform that helps beginners discover GitHub issues, track open-source contributions, and review GitHub pull-request activity.',
+  },
+];
 
 const FEATURES = [
   {
     title: 'Discover Issues',
     description:
-      'Browse curated "good first issue" and "help wanted" tickets across thousands of repos, filtered by language, difficulty, and topic.',
+      'Browse "good first issue" and "help wanted" tickets across GitHub repositories, filtered by language, estimated difficulty, and topic.',
   },
   {
     title: 'Bookmark & Track',
@@ -47,6 +70,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-24 pb-24">
+      <Seo title={HOME_TITLE} description={HOME_DESCRIPTION} path="/" jsonLd={HOME_SCHEMA} />
       {/* ── Hero ── */}
       <section className="mx-auto flex max-w-3xl flex-col items-center gap-6 pt-16 text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-sm font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-400">
@@ -58,8 +82,9 @@ export default function HomePage() {
         </h1>
 
         <p className="max-w-xl text-lg text-slate-600 dark:text-slate-400">
-          We surface beginner-friendly issues matched to your skills, let you track every
-          contribution, and send real-time alerts so you never miss an opportunity.
+          Find approachable GitHub issues, organize the contributions you take on, and review
+          your pull-request activity in one workspace. Difficulty labels are estimates to help
+          you evaluate an issue, not guarantees about the work.
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
@@ -87,6 +112,18 @@ export default function HomePage() {
             </>
           )}
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-4xl px-4">
+        <h2 className="text-center text-2xl font-bold tracking-tight">A guided workflow on top of GitHub issue discovery</h2>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-slate-600 dark:text-slate-400">
+          GitHub search helps you locate issues. OpenSourceCompanion adds beginner-focused filters,
+          estimated difficulty, skill-based recommendations, and a place to follow your own work
+          from a saved issue through pull-request review. Contributions still happen in each
+          project’s GitHub repository, with GitHub account activity used for verified pull-request
+          insights.
+        </p>
+        <p className="mt-5 text-center"><Link to="/guides/first-open-source-contribution" className="font-medium text-emerald-600 hover:underline">Read the guide to making your first open-source contribution</Link></p>
       </section>
 
       {/* ── Features grid ── */}
@@ -129,7 +166,7 @@ export default function HomePage() {
           <div className="flex flex-col items-center gap-4 rounded-2xl bg-emerald-500 px-8 py-12 text-center text-white shadow-lg">
             <h2 className="text-2xl font-bold">Ready to make your mark?</h2>
             <p className="max-w-md text-emerald-100">
-              Join developers who are shipping their first open-source PRs every day.
+              Start with an issue that matches your interests and skills, then keep your contribution progress organized.
             </p>
             <a
               href={apiUrl('/api/auth/github')}

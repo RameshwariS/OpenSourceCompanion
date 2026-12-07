@@ -3,7 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OpenSourceHub</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>OpenSourceCompanion - Discover Open Source Issues and Start Contributing</title>
+    <meta name="description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion." />
+    <link rel="canonical" href="https://opensourcecompanion-fam4.onrender.com/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenSourceCompanion" />
+    <meta property="og:title" content="OpenSourceCompanion - Discover Open Source Issues and Start Contributing" />
+    <meta property="og:description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion." />
+    <meta property="og:url" content="https://opensourcecompanion-fam4.onrender.com/" />
+    <meta property="og:image" content="https://opensourcecompanion-fam4.onrender.com/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenSourceCompanion - Discover Open Source Issues and Start Contributing" />
+    <meta name="twitter:description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion." />
+    <meta name="twitter:image" content="https://opensourcecompanion-fam4.onrender.com/social-preview.png" />
+    <script id="initial-home-jsonld" type="application/ld+json">
+      [{"@context":"https://schema.org","@type":"WebSite","name":"OpenSourceCompanion","url":"https://opensourcecompanion-fam4.onrender.com/","description":"Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion."},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenSourceCompanion","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://opensourcecompanion-fam4.onrender.com/","description":"A platform that helps beginners discover GitHub issues, track open-source contributions, and review GitHub pull-request activity."}]
+    </script>
     <!-- Apply the saved theme before React loads, to avoid a white flash in dark mode -->
     <script>
       (function () {
@@ -14,7 +33,29 @@
     </script>
   </head>
   <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-    <div id="root"></div>
+    <div id="root">
+      <main class="mx-auto max-w-6xl px-4 py-16 text-slate-900 dark:text-slate-100">
+        <header class="mx-auto max-w-3xl text-center">
+          <p class="font-semibold text-emerald-700 dark:text-emerald-400">Open Source Companion</p>
+          <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">Find beginner-friendly open-source issues and track your contributions</h1>
+          <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">OpenSourceCompanion helps new contributors find approachable GitHub issues, understand estimated difficulty, and keep their open-source work organized.</p>
+          <p class="mt-6"><a class="font-semibold text-emerald-700 underline dark:text-emerald-400" href="/issues">Browse open-source issues</a></p>
+        </header>
+        <section class="mx-auto mt-16 max-w-5xl">
+          <h2 class="text-2xl font-bold">A clearer path to your first contribution</h2>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <article><h3 class="font-semibold">Discover approachable issues</h3><p class="mt-2 text-slate-600 dark:text-slate-400">Filter GitHub issues by language, labels, repository, and estimated difficulty. Difficulty is a helpful estimate based on issue labels, not a guarantee.</p></article>
+            <article><h3 class="font-semibold">Track your contribution work</h3><p class="mt-2 text-slate-600 dark:text-slate-400">Save issues and organize the work you take on in a contribution board, from discovery through review and completion.</p></article>
+            <article><h3 class="font-semibold">Connect with GitHub</h3><p class="mt-2 text-slate-600 dark:text-slate-400">Sign in with GitHub to personalize recommendations and see verified pull-request activity associated with your account.</p></article>
+          </div>
+        </section>
+        <section class="mx-auto mt-16 max-w-3xl">
+          <h2 class="text-2xl font-bold">How it works</h2>
+          <ol class="mt-4 list-decimal space-y-2 pl-6 text-slate-600 dark:text-slate-400"><li>Connect your GitHub account and choose your skills.</li><li>Explore issues and compare labels, project context, and estimated difficulty.</li><li>Save an issue, contribute in the project’s own repository, and track your progress.</li><li>Review GitHub activity and pull requests from your personal workspace.</li></ol>
+          <p class="mt-6"><a class="font-semibold text-emerald-700 underline" href="/guides/first-open-source-contribution">Read the guide to making your first open-source contribution</a></p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

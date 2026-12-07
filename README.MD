@@ -2,6 +2,8 @@
 
 > A platform that helps beginners find their first open-source contribution, track their progress, and showcase verified GitHub activity.
 
+OpenSourceCompanion adds beginner-focused discovery and contribution tracking around public GitHub issues. Contributors can filter issues by language, repository, labels, and estimated difficulty; save work to a Kanban tracker; and review GitHub-linked pull-request activity. Difficulty is an estimate based on labels, and contribution work still takes place in each project’s own repository. See the [first contribution guide](https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution) for an actionable getting-started walkthrough.
+
 ## Problem
 
 Starting in open source is hard. Beginners can't tell which issues are really approachable, GitHub's search can't show how far along they are, and nothing connects the whole journey: find an issue, work on it, open a PR, get it merged.
@@ -195,6 +197,10 @@ Key decisions:
 - **Follows are separate collections**, not arrays, so there are no unbounded documents and "who follows X?" is an indexed query.
 - **Notifications** use a unique `(user, dedupeKey)` index so a job that runs twice can't notify twice, and a TTL index deletes them after 90 days.
 
+## SEO and public content
+
+The homepage and first-contribution guide are the only indexable public pages at this time. Issue search and detail URLs are dynamic and marked `noindex`; dashboards, profiles, projects, and other workspaces remain authenticated. See [docs/SEO_GEO_IMPLEMENTATION.md](docs/SEO_GEO_IMPLEMENTATION.md) for metadata, sitemap, crawler, and validation guidance.
+
 ## Local setup
 
 Requirements: Node.js 22+, Docker (for MongoDB).
@@ -259,10 +265,10 @@ Open http://localhost:8080. Only the frontend port is published. The API, MongoD
 
 ```bash
 cd server && npm test        # API, services, jobs, security (Vitest, Supertest, in-memory MongoDB)
-cd client && npm test        # components and pages (Vitest, Testing Library)
+cd ../client && npm run build && npm test  # production SEO output smoke checks (Node test runner)
 ```
 
-The backend suite covers registration, login, sessions, role-based authorization, bookmarks, contribution tracking, issue retrieval, projects, profiles, notifications, background jobs, caching, scoring, and invalid or malicious input. GitHub is always mocked.
+The backend suite covers registration, login, sessions, role-based authorization, bookmarks, contribution tracking, issue retrieval, projects, profiles, notifications, background jobs, caching, scoring, and invalid or malicious input. GitHub is always mocked. The client SEO tests inspect generated static output.
 
 ## CI/CD
 

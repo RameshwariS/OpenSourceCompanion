@@ -1,0 +1,13 @@
+# OpenSourceCompanion
+
+OpenSourceCompanion helps beginners find approachable GitHub issues, estimate issue difficulty from labels, organize contributions, and review GitHub pull-request activity. It is designed for developers starting open source and for contributors who want a focused place to follow their work.
+
+The product adds beginner-oriented filters, skill-based issue recommendations, contribution tracking, GitHub-linked pull-request statistics, project discovery, organization follows, and notifications. Contributions and pull requests are made in the projects' own GitHub repositories. Difficulty is an estimate and should be checked against each project's issue and contribution instructions.
+
+## Public pages
+- Homepage: https://opensourcecompanion-fam4.onrender.com/
+- Browse issues: https://opensourcecompanion-fam4.onrender.com/issues
+- First contribution guide: https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution
+- Project source and setup: https://github.com/RameshwariS/OpenSourceCompanion
+
+Authenticated dashboards, settings, contribution records, and user workspaces are private and are not public documentation pages.

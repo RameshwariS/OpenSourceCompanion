@@ -10,6 +10,7 @@ import LabelChip from '../components/LabelChip';
 import BookmarkButton from '../components/BookmarkButton';
 import ContributionStatus from '../components/ContributionStatus';
 import { Skeleton } from '../components/Skeleton';
+import Seo from '../components/Seo';
 
 export default function IssueDetailPage() {
   const { owner, repo, number } = useParams();
@@ -44,6 +45,8 @@ export default function IssueDetailPage() {
   }
 
   const { issue, comments, stale } = data;
+  const title = `${issue.title} | ${issue.repoFullName} #${issue.number} | OpenSourceCompanion`;
+  const description = `Review ${issue.title} in ${issue.repoFullName} on GitHub. Open-source issue difficulty is an estimate based on labels.`;
 
   async function runSummary() {
     if (!user) { setAiError('Sign in and add an AI key in Settings to use this feature.'); return; }
@@ -62,6 +65,7 @@ export default function IssueDetailPage() {
 
   return (
     <article className="mx-auto max-w-3xl">
+      <Seo title={title} description={description} robots="noindex,follow" />
       <Link to="/issues" className="text-sm text-slate-500 hover:underline">
         ← Back to issues
       </Link>
