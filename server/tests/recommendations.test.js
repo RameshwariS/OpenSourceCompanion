@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
+import Bookmark from '../src/models/Bookmark.js';
 import Contribution from '../src/models/Contribution.js';
 import Issue from '../src/models/Issue.js';
 import User from '../src/models/User.js';
@@ -124,6 +125,59 @@ describe('GET /api/issues/recommended', () => {
 
     const res = await agent.get('/api/issues/recommended');
     expect(res.body.data.items.map((i) => i.githubId)).toEqual([3]);
+  });
+
+  it('hides issues you already bookmarked, but not ones somebody else did', async () => {
+    mockSearch({ Go: [goIssue, goIssue2] });
+    const { agent, user } = await withSkills(['Go']);
+    const other = await createAgent();
+    await Bookmark.create({ user: user.id, issue: (await snapshot(1))._id });
+    await Bookmark.create({ user: other.user.id, issue: (await snapshot(3))._id });
+
+    const res = await agent.get('/api/issues/recommended');
+    expect(res.body.data.items.map((i) => i.githubId)).toEqual([3]);
+  });
+
+  it('never recommends an issue whose labels contradict "beginner"', async () => {
+    const conflicting = searchItem({ id: 9, number: 9, repository_url: repoUrl('go-thing'), labels: [{ name: 'good first issue' }, { name: 'hard!' }] });
+    mockSearch({ Go: [conflicting, goIssue] });
+    const { agent } = await withSkills(['Go']);
+
+    const res = await agent.get('/api/issues/recommended');
+    expect(res.body.data.items.map((i) => i.githubId)).toEqual([1]);
+  });
+
+  it('falls back to general issues, and says so, when nothing matched the skills', async () => {
+    mockSearch({ Go: [], '*': [pyIssue] });
+    const { agent } = await withSkills(['Go']);
+
+    const { data } = (await agent.get('/api/issues/recommended')).body;
+    expect(data).toMatchObject({ fallback: true, fallbackReason: 'no_matches', basedOn: [], searchedFor: ['Go'], hasSkills: true });
+    expect(data.items.map((i) => i.matchesProfile)).toEqual([false]);
+    expect(searchCalls()).toHaveLength(2); // one personal search, one general, no more
+  });
+
+  it('says when there is no profile to work with', async () => {
+    mockSearch({ '*': [pyIssue] });
+    const { agent } = await withSkills(['   ']);
+    expect((await agent.get('/api/issues/recommended')).body.data).toMatchObject({
+      fallbackReason: 'no_profile',
+      hasSkills: false,
+      searchedFor: [],
+    });
+  });
+
+  it('tells personalized results without skills apart from results based on skills', async () => {
+    mockSearch({ Python: [pyIssue] });
+    const { agent, user } = await createAgent();
+    await Bookmark.create({ user: user.id, issue: (await snapshot(999, { language: 'Python' }))._id });
+
+    expect((await agent.get('/api/issues/recommended')).body.data).toMatchObject({
+      fallback: false,
+      fallbackReason: null,
+      hasSkills: false,
+      basedOn: ['Python'],
+    });
   });
 
   it('uses the languages of issues you tracked or bookmarked, even without skills', async () => {

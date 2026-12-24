@@ -15,6 +15,8 @@ const normalize = (value) =>
     .replace(/^github\.com\//i, '')
     .split('/')[0];
 
+const LABEL_WINDOW_DAYS = 30; // MAX_ISSUE_AGE_DAYS in the backend's orgIssues.job.js
+
 export default function OrganizationsPage() {
   const { data, isLoading, isError, error } = useFollowedOrgs();
   const follow = useFollowOrg();
@@ -37,8 +39,12 @@ export default function OrganizationsPage() {
     <section className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-bold tracking-tight">Organizations</h1>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        Follow a GitHub organization and we'll notify you when a new issue is opened in any of its repositories. We check
-        every 15 minutes, so a notification can arrive a little after the issue is created.
+        Follow a GitHub organization and we'll tell you about new issues that look beginner-friendly, judging by their labels.
+        This covers issues opened after you follow, including those that get a beginner label within {LABEL_WINDOW_DAYS} days.
+      </p>
+      <p className="mt-2 text-xs text-slate-500">
+        We check GitHub on a schedule, usually every 15 minutes and less often when many organizations are followed, so
+        notifications are not instant.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 flex items-end gap-3">
@@ -64,7 +70,7 @@ export default function OrganizationsPage() {
       {isError && <p role="alert" className="mt-3 text-sm text-red-600">{getErrorMessage(error)}</p>}
       {data?.length === 0 && (
         <div className="mt-3">
-          <EmptyState title="You are not following any organizations" description="Add one above to start getting notified about new issues." />
+          <EmptyState title="You are not following any organizations" description="Add one above to hear about its new beginner-friendly issues." />
         </div>
       )}
       {data?.length > 0 && (
@@ -74,7 +80,7 @@ export default function OrganizationsPage() {
               <div className="flex min-w-0 items-center gap-3">
                 {f.avatarUrl && <img src={f.avatarUrl} alt="" loading="lazy" className="h-8 w-8 rounded" />}
                 <div className="min-w-0">
-                  <Link to={`/issues?org=${encodeURIComponent(f.org)}&sort=created`} className="font-medium hover:text-emerald-500 hover:underline">
+                  <Link to={`/issues?org=${encodeURIComponent(f.org)}&difficulty=beginner&sort=created`} className="font-medium hover:text-emerald-500 hover:underline">
                     {f.org}
                   </Link>
                   <p className="text-xs text-slate-500">Following since {timeAgo(f.followedAt)}</p>

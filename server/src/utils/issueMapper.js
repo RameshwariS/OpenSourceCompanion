@@ -1,7 +1,25 @@
-import { classifyDifficulty } from '../services/difficulty.service.js';
+import { assessDifficulty } from '../services/difficulty.service.js';
 
 // "https://api.github.com/repos/acme/widgets" -> "acme/widgets"
 export const repoFullNameOf = (raw) => raw.repository_url.split('/repos/')[1];
+
+// Computed on every read, never stored, so improving the rules updates old data too
+function difficultyFields(labels) {
+  const { difficulty, reason } = assessDifficulty(labels.map((l) => l.name));
+  return { difficulty, difficultyReason: reason };
+}
+
+// `null` means "we don't know" (GitHub sent nothing, or an old snapshot), which is not the same as nobody.
+function assignmentFields(assignees) {
+  if (!Array.isArray(assignees)) return { assignees: null, assigneesCount: null };
+  const people = assignees
+    .filter((a) => a?.login)
+    .map((a) => ({ login: a.login, avatarUrl: a.avatarUrl ?? a.avatar_url ?? null }));
+  return { assignees: people, assigneesCount: people.length };
+}
+
+// Older payloads can carry only the single `assignee` field
+const rawAssignees = (raw) => raw.assignees ?? (raw.assignee ? [raw.assignee] : undefined);
 
 /** GitHub API issue JSON (+ repo info) -> our API shape. */
 export function fromGithub(raw, repoInfo) {
@@ -28,8 +46,8 @@ export function fromGithub(raw, repoInfo) {
     updatedAt: raw.updated_at,
     htmlUrl: raw.html_url,
     author: { login: raw.user?.login ?? 'ghost', avatarUrl: raw.user?.avatar_url ?? null },
-    // Computed on every read, never stored, so improving the rules updates old data too
-    difficulty: classifyDifficulty(labels.map((l) => l.name)),
+    ...assignmentFields(rawAssignees(raw)),
+    ...difficultyFields(labels),
   };
 }
 
@@ -50,6 +68,7 @@ export function toSnapshotFields(dto) {
     body: (dto.body ?? '').slice(0, 20_000), // cap what we store
     state: dto.state,
     labels: dto.labels,
+    assignees: dto.assignees,
     language: dto.language,
     repoStars: dto.stars,
     commentsCount: dto.commentsCount,
@@ -82,7 +101,8 @@ export function fromSnapshot(doc) {
     updatedAt: doc.githubUpdatedAt,
     htmlUrl: doc.htmlUrl,
     author: { login: doc.authorLogin, avatarUrl: doc.authorAvatarUrl ?? null },
-    difficulty: classifyDifficulty(labels.map((l) => l.name)),
+    ...assignmentFields(doc.assignees),
+    ...difficultyFields(labels),
     syncedAt: doc.syncedAt,
   };
 }

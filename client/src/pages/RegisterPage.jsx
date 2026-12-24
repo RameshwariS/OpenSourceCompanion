@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import FormField from '../components/FormField';
 import GitHubButton from '../components/GitHubButton';
@@ -7,7 +7,7 @@ import { getErrorMessage } from '../utils/getErrorMessage';
 
 export default function RegisterPage() {
   const { register } = useAuth();
-  const navigate = useNavigate();
+  const location = useLocation();
 
   const [form, setForm] = useState({ name: '', username: '', email: '', password: '', role: 'contributor' });
   const [error, setError] = useState('');
@@ -20,8 +20,7 @@ export default function RegisterPage() {
     setError('');
     setSubmitting(true);
     try {
-      await register(form);
-      navigate('/dashboard', { replace: true });
+      await register(form); // logs the user in too, and GuestRoute then decides where to go
     } catch (err) {
       setError(getErrorMessage(err)); // shows the server's validation message
     } finally {
@@ -75,7 +74,7 @@ export default function RegisterPage() {
 
       <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
         Already have an account?{' '}
-        <Link to="/login" className="text-emerald-500 hover:underline">
+        <Link to="/login" state={location.state} className="text-emerald-500 hover:underline">
           Log in
         </Link>
       </p>

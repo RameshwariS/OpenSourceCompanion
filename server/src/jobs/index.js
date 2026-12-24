@@ -19,7 +19,11 @@ function guarded(name, fn) {
   };
 }
 
-/** Starts all jobs and returns a function that stops them. */
+/**
+ * Starts all jobs and returns a function that stops them.
+ * This is POLLING: users hear about a change on the next run that covers it, not when it happens.
+ * README and the UI say "about every 15 minutes", so change them together with these schedules.
+ */
 export function startJobs() {
   // Different minutes spread the load on GitHub's search limit (30/min)
   const tasks = [

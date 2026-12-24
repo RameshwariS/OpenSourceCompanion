@@ -19,27 +19,35 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-slate-200 dark:border-slate-800">
-        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+        <nav
+          className={`mx-auto flex min-h-14 max-w-6xl items-center justify-between gap-x-1 px-4 ${user ? 'flex-wrap pt-2 xl:flex-nowrap xl:pt-0' : ''}`}
+        >
           <Link to="/" className="text-lg font-semibold tracking-tight">
             OpenSource<span className="text-emerald-500">Companion</span>
           </Link>
 
+          {user && (
+            // These don't fit next to the logo below xl, so there they get a row of their own.
+            // On phones that row scrolls sideways, so the page itself never does.
+            <div className="order-last flex w-full items-center gap-1 overflow-x-auto whitespace-nowrap pb-2 sm:flex-wrap sm:overflow-visible xl:order-none xl:ml-auto xl:w-auto xl:flex-nowrap xl:whitespace-normal xl:pb-0">
+              <Link to="/issues" className={linkClass}>Issues</Link>
+              <Link to="/projects" className={linkClass}>Projects</Link>
+              <Link to="/bookmarks" className={linkClass}>Bookmarks</Link>
+              <Link to="/my-contributions" className={linkClass}>My contributions</Link>
+              <Link to="/pull-requests" className={linkClass}>Pull requests</Link>
+              <Link to="/dashboard" className={linkClass}>Dashboard</Link>
+              <Link to="/organizations" className={linkClass}>Organizations</Link>
+              <Link to={`/users/${user.username}`} className={linkClass}>@{user.username}</Link>
+              <Link to="/settings" className={linkClass}>Settings</Link>
+              <button onClick={handleLogout} className={linkClass}>
+                Log out
+              </button>
+            </div>
+          )}
+
           <div className="flex items-center gap-1">
             {user ? (
-              <>
-                <Link to="/issues" className={linkClass}>Issues</Link>
-                <Link to="/projects" className={linkClass}>Projects</Link>
-                <Link to="/bookmarks" className={linkClass}>Bookmarks</Link>
-                <Link to="/my-contributions" className={linkClass}>My contributions</Link>
-                <Link to="/pull-requests" className={linkClass}>Pull requests</Link>
-                <Link to="/dashboard" className={linkClass}>Dashboard</Link>
-                <Link to="/organizations" className={linkClass}>Organizations</Link>
-                <Link to={`/users/${user.username}`} className={`${linkClass} hidden sm:inline`}>@{user.username}</Link>
-                <Link to="/settings" className={linkClass}>Settings</Link>
-                <button onClick={handleLogout} className={linkClass}>
-                  Log out
-                </button>
-              </>
+              <NotificationBell />
             ) : (
               <>
                 <Link to="/login" className={linkClass}>
@@ -49,7 +57,7 @@ export default function AppLayout() {
                   Sign up
                 </Link>
               </>
-            )} {user && <NotificationBell />}
+            )}
             <button
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}

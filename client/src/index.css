@@ -2,3 +2,75 @@
 
 /* Enable class-based dark mode: <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Text written on GitHub or by an AI, rendered by components/Markdown.jsx */
+@layer components {
+  .markdown {
+    @apply text-sm leading-relaxed;
+    overflow-wrap: anywhere;
+  }
+  .markdown :is(p, ul, ol, pre, blockquote, hr, [role='region']) {
+    @apply my-3;
+  }
+  .markdown :is(h3, h4, h5, h6) {
+    @apply mt-5 mb-2 font-semibold;
+  }
+  .markdown h3 {
+    @apply text-lg;
+  }
+  .markdown h4 {
+    @apply text-base;
+  }
+  .markdown > :first-child {
+    @apply mt-0;
+  }
+  .markdown > :last-child {
+    @apply mb-0;
+  }
+  .markdown ul {
+    @apply list-disc pl-6;
+  }
+  .markdown ol {
+    @apply list-decimal pl-6;
+  }
+  .markdown li {
+    @apply my-1;
+  }
+  .markdown li > :is(p, ul, ol) {
+    @apply my-1;
+  }
+  /* Task lists: the checkbox takes the place of the bullet */
+  .markdown li:has(> input[type='checkbox']) {
+    @apply -ml-5 list-none;
+  }
+  .markdown a {
+    @apply text-emerald-700 underline dark:text-emerald-400;
+  }
+  .markdown blockquote {
+    @apply border-l-4 border-slate-300 pl-3 text-slate-600 dark:border-slate-700 dark:text-slate-400;
+  }
+  .markdown hr {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+  .markdown img {
+    @apply max-h-[32rem] max-w-full rounded;
+  }
+  .markdown code {
+    @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-800;
+  }
+  /* Code keeps its line breaks and scrolls inside its own box, so the page never scrolls sideways */
+  .markdown pre {
+    @apply max-h-[32rem] overflow-auto rounded-md bg-slate-100 p-3 text-xs leading-normal dark:bg-slate-900;
+    overflow-wrap: normal;
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0 text-[1em];
+  }
+  .markdown :is(th, td) {
+    @apply border border-slate-200 px-3 py-1.5 text-left dark:border-slate-700;
+    overflow-wrap: normal;
+  }
+  .markdown th {
+    @apply bg-slate-50 font-semibold dark:bg-slate-900;
+  }
+}

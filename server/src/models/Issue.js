@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 const { Schema } = mongoose;
 
 const labelSchema = new Schema({ name: String, color: String }, { _id: false });
+const assigneeSchema = new Schema({ login: String, avatarUrl: String }, { _id: false });
 
 // A SNAPSHOT of a GitHub issue. We only store issues someone bookmarked or tracked,
 // never a mirror of GitHub. Difficulty is not stored, it's computed from labels.
@@ -15,6 +16,8 @@ const issueSchema = new Schema(
     body: { type: String, default: '' },
     state: { type: String, enum: ['open', 'closed'], required: true },
     labels: { type: [labelSchema], default: [] },
+    // No default: snapshots saved before this field existed must read as "unknown", not "nobody"
+    assignees: { type: [assigneeSchema], default: undefined },
     language: String,
     repoStars: Number,
     commentsCount: { type: Number, default: 0 },

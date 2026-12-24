@@ -1,6 +1,7 @@
 import { useState } from 'react';
-
-const LANGUAGES = ['JavaScript', 'TypeScript', 'Python', 'Java', 'Go', 'Rust', 'C++', 'C#', 'C', 'PHP', 'Ruby', 'Kotlin', 'Swift', 'Dart', 'Shell'];
+import { DIFFICULTIES } from '../constants/difficulty';
+import { LANGUAGES } from '../constants/languages';
+import DifficultyHelp from './DifficultyHelp';
 
 const toForm = (p) => ({
   q: p.q ?? '',
@@ -12,7 +13,7 @@ const toForm = (p) => ({
   goodFirstIssue: p.goodFirstIssue === 'true',
   helpWanted: p.helpWanted === 'true',
   minStars: p.minStars ?? '',
-  sort: p.sort ?? 'updated',
+  sort: p.sort ?? 'updated', // chosen above the results, kept here so a new search doesn't reset it
 });
 
 // Only send filters that are actually set
@@ -24,6 +25,7 @@ function toParams(form) {
     if (text) out[key] = text;
   }
   if (out.sort === 'updated') delete out.sort; // server default
+  if (Number(out.minStars) === 0) delete out.minStars;
   return out;
 }
 
@@ -32,6 +34,7 @@ const input =
 
 export default function IssueFilters({ initial, onSearch }) {
   const [form, setForm] = useState(() => toForm(initial));
+  const hasMoreFilters = Boolean(initial.org || initial.repo || initial.labels || initial.minStars);
 
   const update = (e) => {
     const { name, type, checked, value } = e.target;
@@ -51,7 +54,7 @@ export default function IssueFilters({ initial, onSearch }) {
       </label>
       <input id="q" name="q" value={form.q} onChange={update} maxLength={80} placeholder="e.g. documentation typo" className={input} />
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <label htmlFor="language" className="block text-sm font-medium">Language</label>
           <select id="language" name="language" value={form.language} onChange={update} className={input}>
@@ -66,36 +69,13 @@ export default function IssueFilters({ initial, onSearch }) {
           <label htmlFor="difficulty" className="block text-sm font-medium">Difficulty (estimated)</label>
           <select id="difficulty" name="difficulty" value={form.difficulty} onChange={update} className={input}>
             <option value="">Any</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced*</option>
+            {DIFFICULTIES.map((d) => (
+              <option key={d.value} value={d.value}>{d.label}</option>
+            ))}
           </select>
         </div>
-        <div>
-          <label htmlFor="org" className="block text-sm font-medium">Organization</label>
-          <input id="org" name="org" value={form.org} onChange={update} placeholder="e.g. kubernetes" className={input} />
-        </div>
-        <div>
-          <label htmlFor="repo" className="block text-sm font-medium">Repository</label>
-          <input id="repo" name="repo" value={form.repo} onChange={update} placeholder="owner/name" className={input} />
-        </div>
-        <div>
-          <label htmlFor="labels" className="block text-sm font-medium">Labels (comma separated, max 3)</label>
-          <input id="labels" name="labels" value={form.labels} onChange={update} placeholder="documentation, bug" className={input} />
-        </div>
-        <div>
-          <label htmlFor="minStars" className="block text-sm font-medium">Min stars*</label>
-          <input id="minStars" name="minStars" type="number" min="0" value={form.minStars} onChange={update} className={input} />
-        </div>
-        <div>
-          <label htmlFor="sort" className="block text-sm font-medium">Sort by</label>
-          <select id="sort" name="sort" value={form.sort} onChange={update} className={input}>
-            <option value="updated">Recently updated</option>
-            <option value="created">Newest</option>
-            <option value="comments">Most commented</option>
-          </select>
-        </div>
-        <fieldset className="flex items-end gap-4 pb-2 text-sm">
+        <fieldset className="flex flex-wrap items-end gap-x-4 gap-y-2 pb-2 text-sm">
+          <legend className="sr-only">GitHub labels</legend>
           <label className="flex items-center gap-2">
             <input type="checkbox" name="goodFirstIssue" checked={form.goodFirstIssue} onChange={update} /> Good first issue
           </label>
@@ -104,6 +84,31 @@ export default function IssueFilters({ initial, onSearch }) {
           </label>
         </fieldset>
       </div>
+
+      <details open={hasMoreFilters} className="mt-4">
+        <summary className="cursor-pointer text-sm font-medium">More filters</summary>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label htmlFor="org" className="block text-sm font-medium">Organization</label>
+            <input id="org" name="org" value={form.org} onChange={update} placeholder="e.g. kubernetes" className={input} />
+          </div>
+          <div>
+            <label htmlFor="repo" className="block text-sm font-medium">Repository</label>
+            <input id="repo" name="repo" value={form.repo} onChange={update} placeholder="owner/name" className={input} />
+          </div>
+          <div>
+            <label htmlFor="labels" className="block text-sm font-medium">Labels (up to 3, all must match)</label>
+            <input id="labels" name="labels" value={form.labels} onChange={update} placeholder="documentation, bug" className={input} />
+          </div>
+          <div>
+            <label htmlFor="minStars" className="block text-sm font-medium">Minimum repository stars</label>
+            <input id="minStars" name="minStars" type="number" min="0" value={form.minStars} onChange={update} aria-describedby="minStars-help" className={input} />
+            <p id="minStars-help" className="mt-1 text-xs text-slate-500">
+              Applied to one page of results at a time, so pages can be short or empty.
+            </p>
+          </div>
+        </div>
+      </details>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="submit" className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500">
@@ -114,10 +119,7 @@ export default function IssueFilters({ initial, onSearch }) {
         </button>
       </div>
 
-      <p className="mt-3 text-xs text-slate-500">
-        Difficulty is our <strong>estimate</strong> based on labels, not an official GitHub classification. *Advanced and
-        Min stars are applied to each page of results after GitHub returns it, so a page can show fewer than 20 issues.
-      </p>
+      <DifficultyHelp />
     </form>
   );
 }

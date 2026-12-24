@@ -89,10 +89,81 @@ describe('GET /api/issues', () => {
     expect(low.body.data.items).toHaveLength(1);
   });
 
-  it('applies the advanced post-filter', async () => {
+  it('says the total is an upper bound when stars are filtered after GitHub answers', async () => {
+    const repos = { big: { stargazers_count: 9000 }, small: { stargazers_count: 3 } };
+    const at = (id, name) => searchItem({ id, repository_url: `https://api.github.com/repos/acme/${name}` });
+    githubClient.get.mockImplementation(async (url) => {
+      if (url === '/search/issues') return { data: { total_count: 500, items: [at(1, 'big'), at(2, 'small'), at(3, 'gone')] } };
+      const repo = repos[url.replace('/repos/acme/', '')];
+      if (repo) return { data: repo };
+      throw githubError(502); // GitHub can't tell us about acme/gone right now
+    });
     const { agent } = await createAgent();
-    const res = await agent.get('/api/issues?difficulty=advanced');
-    expect(res.body.data.items).toHaveLength(0); // our only issue is "beginner"
+    const { data } = (await agent.get('/api/issues?minStars=100')).body;
+
+    expect(data.items.map((i) => i.githubId)).toEqual([1]);
+    expect(data.pagination).toMatchObject({ totalCount: 500, totalIsUpperBound: true });
+    expect(data.pageFilter).toEqual({ receivedCount: 3, hiddenCount: 2, starsUnavailableCount: 1 });
+    expect(searchCalls()).toHaveLength(1); // never pages through GitHub just to count
+  });
+
+  it('reports the total as it is when nothing was filtered locally', async () => {
+    mockGithub({ total: 45 });
+    const { agent } = await createAgent();
+    const { data } = (await agent.get('/api/issues?difficulty=beginner')).body;
+
+    expect(data.pagination).toMatchObject({ totalCount: 45, totalIsUpperBound: false });
+    expect(data.pageFilter).toEqual({ receivedCount: 1, hiddenCount: 0, starsUnavailableCount: 0 });
+  });
+
+  it.each(['beginner', 'intermediate', 'advanced', 'unknown'])(
+    'filters %s in the GitHub search and never shows a contradicting badge',
+    async (difficulty) => {
+      const labelled = (id, ...names) => searchItem({ id, labels: names.map((name) => ({ name, color: 'x' })) });
+      mockGithub({
+        items: [
+          labelled(1, 'good first issue'),
+          labelled(2, 'help wanted'),
+          labelled(3, 'good first issue', 'Hard 🔥'), // a spelling GitHub's exact match lets through
+          labelled(4, 'bug'),
+        ],
+      });
+      const { agent } = await createAgent();
+      const { data } = (await agent.get(`/api/issues?difficulty=${difficulty}`)).body;
+
+      expect(data.items.map((i) => i.difficulty)).toEqual([difficulty]);
+      expect(data.pagination.totalIsUpperBound).toBe(true);
+      expect(searchCalls()[0][1].params.q).toMatch(/label:"/);
+    },
+  );
+
+  it('excludes known labels instead of guessing when asked for unknown difficulty', async () => {
+    const { agent } = await createAgent();
+    await agent.get('/api/issues?difficulty=unknown');
+    const q = searchCalls()[0][1].params.q;
+    expect(q).toMatch(/ -label:"good first issue",.*"help wanted",.*"expert"/);
+    expect(q).not.toMatch(/ label:/);
+  });
+
+  it('includes assignment, state and the reason for the estimate', async () => {
+    mockGithub({ items: [searchItem({ assignees: [{ login: 'bob', avatar_url: 'x' }] })] });
+    const { agent } = await createAgent();
+    const [issue] = (await agent.get('/api/issues')).body.data.items;
+
+    expect(issue).toMatchObject({ state: 'open', assigneesCount: 1, assignees: [{ login: 'bob', avatarUrl: 'x' }] });
+    expect(issue.difficultyReason).toContain('good first issue');
+  });
+
+  it('leaves sort out for best match, which GitHub has no name for', async () => {
+    const { agent } = await createAgent();
+    await agent.get('/api/issues?q=docs&sort=relevance');
+    expect(searchCalls()[0][1].params.sort).toBeUndefined();
+  });
+
+  it('passes on that GitHub returned incomplete results', async () => {
+    githubClient.get.mockResolvedValue({ data: { total_count: 0, items: [], incomplete_results: true } });
+    const { agent } = await createAgent();
+    expect((await agent.get('/api/issues')).body.data.incomplete).toBe(true);
   });
 
   it('drops pull requests that sneak into results', async () => {

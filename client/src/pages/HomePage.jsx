@@ -29,17 +29,17 @@ const FEATURES = [
   {
     title: 'Discover Issues',
     description:
-      'Browse "good first issue" and "help wanted" tickets across GitHub repositories, filtered by language, estimated difficulty, and topic.',
+      'Browse "good first issue" and "help wanted" tickets across GitHub repositories, filtered by language, labels, and estimated difficulty.',
   },
   {
     title: 'Bookmark & Track',
     description:
-      'Save issues you want to tackle and log your contributions — PRs, reviews, and comments — all in one place.',
+      'Save issues you want to tackle, then move them across a board from interested to merged, with your own notes.',
   },
   {
     title: 'Follow Organisations',
     description:
-      'Subscribe to the GitHub orgs you care about and get notified the moment a new beginner-friendly issue lands.',
+      'Follow the GitHub organisations you care about. We check them on a schedule, about every 15 minutes, and tell you about new issues labelled beginner-friendly.',
   },
   {
     title: 'Visualise Progress',
@@ -49,20 +49,20 @@ const FEATURES = [
   {
     title: 'Personalised Recommendations',
     description:
-      'The engine matches open issues to your language preferences, skill level, and past contributions.',
+      'Simple, visible rules match beginner issues to your languages, your skills, and the issues you saved before, and every suggestion says why.',
   },
   {
-    title: 'Real-time Notifications',
+    title: 'Notifications',
     description:
-      'WebSocket-powered alerts keep you in the loop when issues are updated or your followed orgs post new work.',
+      'Hear about new beginner issues in followed organisations, merged pull requests, and tracked issues that were closed. They come from scheduled checks and appear without a page refresh.',
   },
 ];
 
 const STEPS = [
   { num: '01', title: 'Sign in with GitHub', body: 'One click — no passwords, no forms.' },
-  { num: '02', title: 'Set your preferences', body: 'Pick your languages and experience level.' },
+  { num: '02', title: 'Add your skills', body: 'Add your languages and skills in Settings.' },
   { num: '03', title: 'Find your issue', body: 'Browse recommendations or search directly.' },
-  { num: '04', title: 'Ship your PR', body: 'Log the contribution and watch your streak grow.' },
+  { num: '04', title: 'Ship your PR', body: 'Move it across your board, and see merged pull requests on your profile.' },
 ];
 
 export default function HomePage() {

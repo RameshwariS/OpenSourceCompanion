@@ -1,4 +1,4 @@
-import Notification from '../models/Notification.js';
+import Notification, { MAX_MESSAGE_LENGTH } from '../models/Notification.js';
 import { ApiError } from '../utils/ApiError.js';
 import { emitToUser } from '../sockets/index.js';
 
@@ -16,16 +16,36 @@ export const toDTO = (n) => ({
  * The ONLY way notifications are created, and only server code calls it.
  * Returns null if this event was already notified (same dedupeKey).
  */
-export async function notify(userId, { type, message, link = '', dedupeKey }) {
+export async function notify(userId, { type, message, link = '', dedupeKey, covers }) {
   let doc;
   try {
-    doc = await Notification.create({ user: userId, type, message, link, dedupeKey });
+    doc = await Notification.create({
+      user: userId,
+      type,
+      // GitHub allows long names. A message over the limit would fail validation on every run.
+      message: message.slice(0, MAX_MESSAGE_LENGTH),
+      link,
+      dedupeKey,
+      covers,
+    });
   } catch (err) {
     if (err.code === 11000) return null;
     throw err;
   }
   emitToUser(userId, 'notification', toDTO(doc));
   return doc;
+}
+
+/** Which of these events this user was already told about, on their own or as part of a summary. */
+export async function findNotifiedKeys(userId, keys) {
+  if (keys.length === 0) return new Set();
+  const docs = await Notification.find({
+    user: userId,
+    $or: [{ dedupeKey: { $in: keys } }, { covers: { $in: keys } }],
+  })
+    .select('dedupeKey covers')
+    .lean();
+  return new Set(docs.flatMap((n) => [n.dedupeKey, ...(n.covers ?? [])]));
 }
 
 export const countUnread = (userId) => Notification.countDocuments({ user: userId, readAt: null });

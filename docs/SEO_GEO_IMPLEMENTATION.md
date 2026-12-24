@@ -13,7 +13,7 @@ The initial state and prioritized findings are recorded in [SEO_GEO_AUDIT.md](SE
 - The landing page carries useful static fallback HTML and WebSite + SoftwareApplication JSON-LD in `client/index.html`. React then renders the app and applies matching metadata.
 - The first-contribution guide is prerendered at build time to `dist/guides/first-open-source-contribution/index.html`; crawlers receive the article body, page-specific metadata, canonical, social cards, and BreadcrumbList before running JavaScript. React takes over the same route when JavaScript loads.
 - Public page metadata is unique. The guide has an Article-style social type; the homepage is a website. Issue detail titles may use the GitHub issue title, but issue pages remain `noindex` because their URLs and content are volatile and currently client-fetched.
-- User-generated issue text is rendered by React as text. It is not embedded in dynamic JSON-LD.
+- User-generated issue text is rendered by React as Markdown without raw HTML. It is not embedded in dynamic JSON-LD.
 
 ## Structured data
 
@@ -46,7 +46,7 @@ The homepage consistently identifies OpenSourceCompanion as a beginner-focused G
 
 ## Validation for future changes
 
-From `client/`, run `npm ci`, `npm run build`, `npm test`, and `npm run lint`. Build runs `scripts/prerender-guide.mjs`; SEO smoke tests validate the generated home/guide metadata, JSON-LD, sitemap, robots file, private-route policy, 404 rule, and share image dimensions. From `server/`, run `npm ci`, `npm run lint`, and `npm test` for backend changes. For deployment, build the frontend image so nginx receives updated static metadata and prerendered guide output.
+From `client/`, run `npm ci`, `npm run build`, `npm test`, and `npm run lint`. Build runs `scripts/prerender-guide.mjs`; SEO smoke tests validate the generated home/guide metadata, JSON-LD, sitemap, robots file, private-route policy, 404 rule, and share image dimensions. `npm test` then runs the component tests. From `server/`, run `npm ci`, `npm run lint`, and `npm test` for backend changes. For deployment, build the frontend image so nginx receives updated static metadata and prerendered guide output.
 
 After deployment, manually check `/`, `/guides/first-open-source-contribution`, `/robots.txt`, `/sitemap.xml`, and `/social-preview.png`; verify unknown paths return 404 and private paths return `X-Robots-Tag: noindex`. Use Search Console and Bing Webmaster Tools to submit the sitemap, Schema.org Validator or Rich Results Test for JSON-LD, PageSpeed Insights/Lighthouse for live Core Web Vitals, and social sharing debuggers for link previews. These external services and actual indexing/rankings were not verified during implementation.
 

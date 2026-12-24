@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import FormField from '../components/FormField';
 import GitHubButton from '../components/GitHubButton';
@@ -8,16 +8,12 @@ import { OAUTH_ERRORS } from '../utils/oauthErrors';
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState(OAUTH_ERRORS[searchParams.get('error')] ?? '');
   const [submitting, setSubmitting] = useState(false);
-
-  // Send the user back to the page they originally wanted
-  const redirectTo = location.state?.from?.pathname ?? '/dashboard';
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -26,8 +22,7 @@ export default function LoginPage() {
     setError('');
     setSubmitting(true);
     try {
-      await login(form);
-      navigate(redirectTo, { replace: true });
+      await login(form); // GuestRoute then sends the user back to the page they originally wanted
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -62,7 +57,7 @@ export default function LoginPage() {
 
       <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
         New here?{' '}
-        <Link to="/register" className="text-emerald-500 hover:underline">
+        <Link to="/register" state={location.state} className="text-emerald-500 hover:underline">
           Create an account
         </Link>
       </p>

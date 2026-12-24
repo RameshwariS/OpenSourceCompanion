@@ -99,8 +99,12 @@ export default function ContributionCard({ contribution }) {
             {contribution.notes ? 'Edit notes' : 'Add notes'}
           </button>
         )}
-        <button onClick={() => remove.mutate(contribution.id)} className="text-slate-500 hover:underline">
-          Remove
+        <button
+          onClick={() => remove.mutate(contribution.id)}
+          disabled={remove.isPending || remove.isSuccess}
+          className="text-slate-500 hover:underline disabled:opacity-60"
+        >
+          {remove.isPending ? 'Removing…' : 'Remove'}
         </button>
       </div>
       <p className="mt-2 text-[11px] text-slate-400">Updated {timeAgo(contribution.updatedAt)}</p>

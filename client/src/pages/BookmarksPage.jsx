@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { DIFFICULTIES } from '../constants/difficulty';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { getErrorMessage } from '../utils/getErrorMessage';
 import IssueCard from '../components/IssueCard';
@@ -27,9 +28,9 @@ export default function BookmarksPage() {
         <input name="language" value={filters.language} onChange={update} placeholder="Language" aria-label="Language" className={`${field} w-36`} />
         <select name="difficulty" value={filters.difficulty} onChange={update} aria-label="Difficulty" className={field}>
           <option value="">Any difficulty</option>
-          <option value="beginner">Beginner</option>
-          <option value="intermediate">Intermediate</option>
-          <option value="advanced">Advanced</option>
+          {DIFFICULTIES.map((d) => (
+            <option key={d.value} value={d.value}>{d.label}</option>
+          ))}
         </select>
         <select name="sort" value={filters.sort} onChange={update} aria-label="Sort" className={field}>
           <option value="newest">Newest first</option>

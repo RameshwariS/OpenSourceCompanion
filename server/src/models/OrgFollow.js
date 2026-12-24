@@ -10,6 +10,8 @@ const orgFollowSchema = new Schema(
     avatarUrl: { type: String, default: null },
     // The job has checked this org for new issues up to this moment
     lastCheckedAt: { type: Date, default: Date.now },
+    // When the job last tried this org, even if the check failed. Decides whose turn is next.
+    lastAttemptAt: { type: Date, default: null },
   },
   { timestamps: { createdAt: true, updatedAt: false } },
 );

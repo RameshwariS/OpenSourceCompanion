@@ -56,7 +56,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-80 max-w-[90vw] rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-800 dark:bg-slate-900">
+        <div className="absolute -right-14 z-40 sm:right-0 mt-2 w-80 max-w-[90vw] rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-slate-800">
             <h2 className="text-sm font-semibold">Notifications</h2>
             <button
@@ -70,7 +70,7 @@ export default function NotificationBell() {
 
           {data?.items.length === 0 && (
             <p className="p-4 text-sm text-slate-500">
-              Nothing yet. Follow an organization and new issues will show up here.
+              Nothing yet. Follow an organization to hear about its new beginner-friendly issues. We check GitHub about every 15 minutes.
             </p>
           )}
 

@@ -10,11 +10,13 @@ export const WEIGHTS = {
   helpWanted: 2,
   recentlyUpdated: 2,
   popularity: 1,
+  alreadyAssigned: -3,
 };
 
 const DAY_MS = 86_400_000;
 const RECENT_DAYS = 7;
 const POPULAR_STARS = 1000;
+const MAX_PER_REPO = 3;
 
 const trimDots = (token) => token.replace(/^\.+|\.+$/g, '');
 // Keep + # . inside tokens so "c++", "c#" and "node.js" survive
@@ -29,13 +31,16 @@ function matchesSkill(skill, tokens, text) {
 }
 
 /**
- * @param issue   our issue shape (title, repoFullName, labels, language, stars, updatedAt, difficulty)
+ * @param issue   our issue shape (title, repoFullName, labels, language, stars, updatedAt, difficulty, assigneesCount)
  * @param profile { languages: string[], skillTerms: string[], activityLanguages: string[] }
- * @returns {{ score: number, reasons: string[] }}
+ * @returns {{ score: number, reasons: string[], cautions: string[], matchesProfile: boolean }}
+ *   reasons: why it is suggested. cautions: what to check first.
+ *   matchesProfile: something about THIS user matched, so it is more than a general suggestion.
  */
 export function scoreIssue(issue, profile, now = new Date()) {
   let score = 0;
   const reasons = [];
+  const cautions = [];
   const add = (points, reason) => {
     score += points;
     reasons.push(reason);
@@ -52,10 +57,13 @@ export function scoreIssue(issue, profile, now = new Date()) {
   if (matchedSkill) add(WEIGHTS.skillMatch, `Mentions ${matchedSkill}`); // once, however many skills match
 
   if (language && profile.activityLanguages.some((l) => sameText(l, language))) {
-    add(WEIGHTS.activityMatch, `You have worked with ${language} issues before`);
+    add(WEIGHTS.activityMatch, `You have saved or tracked ${language} issues before`);
   }
+  const matchesProfile = reasons.length > 0; // everything above is about the user, everything below is not
 
-  if (issue.difficulty === 'beginner') add(WEIGHTS.goodFirstIssue, 'Beginner-friendly');
+  if (issue.difficulty === 'beginner') add(WEIGHTS.goodFirstIssue, 'Its labels suggest it is beginner-friendly');
+  // No points and no claim: a missing label says nothing about how hard the work is
+  if (issue.difficulty === 'unknown') cautions.push('No difficulty label, so read it closely before you commit');
   if (issue.labels.some((l) => normalizeLabel(l.name) === 'help wanted')) {
     add(WEIGHTS.helpWanted, 'Maintainers are asking for help');
   }
@@ -64,7 +72,12 @@ export function scoreIssue(issue, profile, now = new Date()) {
   }
   if ((issue.stars ?? 0) >= POPULAR_STARS) add(WEIGHTS.popularity, 'Popular project');
 
-  return { score, reasons };
+  if (issue.assigneesCount > 0) {
+    score += WEIGHTS.alreadyAssigned;
+    cautions.push('Someone is already assigned, so ask the maintainers before you start');
+  }
+
+  return { score, reasons, cautions, matchesProfile };
 }
 
 /** Highest score first. Ties: most recently updated, then lowest id, so the order is stable. */
@@ -75,4 +88,20 @@ export function rankIssues(issues, profile, now = new Date()) {
       (a, b) =>
         b.score - a.score || Date.parse(b.updatedAt) - Date.parse(a.updatedAt) || a.githubId - b.githubId,
     );
+}
+
+/**
+ * One busy repository must not fill the whole list. The first few issues of each repository keep
+ * their place and the rest move to the end, so nothing is lost when there is room for it.
+ */
+export function spreadRepositories(ranked, maxPerRepo = MAX_PER_REPO) {
+  const seen = new Map();
+  const first = [];
+  const rest = [];
+  for (const issue of ranked) {
+    const count = (seen.get(issue.repoFullName) ?? 0) + 1;
+    seen.set(issue.repoFullName, count);
+    (count <= maxPerRepo ? first : rest).push(issue);
+  }
+  return [...first, ...rest];
 }

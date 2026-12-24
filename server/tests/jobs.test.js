@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
 import Contribution from '../src/models/Contribution.js';
 import Issue from '../src/models/Issue.js';
-import Notification from '../src/models/Notification.js';
+import Notification, { NOTIFICATION_TTL_DAYS } from '../src/models/Notification.js';
 import OrgFollow from '../src/models/OrgFollow.js';
 import User from '../src/models/User.js';
 import { githubClient } from '../src/config/githubClient.js';
 import { checkMergedPullRequests, resetPullRequestCursor } from '../src/jobs/mergedPullRequests.job.js';
-import { checkOrgIssues } from '../src/jobs/orgIssues.job.js';
+import { checkOrgIssues, MAX_ISSUE_AGE_DAYS } from '../src/jobs/orgIssues.job.js';
 import { checkTrackedIssues } from '../src/jobs/trackedIssues.job.js';
 import { clearCache } from '../src/utils/cache.js';
 import { connectTestDB, clearTestDB, closeTestDB } from './helpers/db.js';
@@ -106,7 +106,9 @@ describe('checkOrgIssues', () => {
     expect(await Notification.countDocuments({ type: 'org_issue' })).toBe(5);
     const summary = await Notification.findOne({ type: 'org_issue_summary' });
     expect(summary.message).toContain('3 more');
-    expect(summary.link).toBe('/issues?org=acme&sort=created');
+    expect(summary.message).toContain('beginner-friendly');
+    // Opens the same kind of issues the summary counted
+    expect(summary.link).toBe('/issues?org=acme&difficulty=beginner&sort=created');
   });
 
   it('advances the follow\'s checkpoint', async () => {
@@ -154,6 +156,128 @@ describe('checkOrgIssues', () => {
 
     expect(await Notification.countDocuments({ type: 'org_issue_summary' })).toBe(1);
     expect(await Notification.countDocuments({ type: 'org_issue' })).toBe(5);
+  });
+});
+
+describe('checkOrgIssues: only beginner-friendly issues', () => {
+  const labels = (...names) => ({ labels: names.map((name) => ({ name, color: 'x' })) });
+
+  it('asks GitHub for beginner labels and applies the shared classifier to the answer', async () => {
+    const { user } = await createAgent();
+    await follow(user.id);
+    mockOrgSearch([
+      orgIssue(1, minutesAgo(5), labels('good first issue')),
+      orgIssue(2, minutesAgo(5), labels('bug')),
+      orgIssue(3, minutesAgo(5), labels('help wanted')),
+      orgIssue(4, minutesAgo(5), labels('good first issue', 'Hard!')),
+      orgIssue(5, minutesAgo(5), labels()),
+    ]);
+
+    expect(await checkOrgIssues()).toBe(1);
+    const list = await Notification.find({ user: user.id });
+    expect(list.map((n) => n.link)).toEqual(['/issues/acme/widgets/1']);
+    expect(list[0].message).toContain('beginner-friendly');
+    expect(githubClient.get.mock.calls[0][1].params.q).toContain('label:"good first issue"');
+  });
+
+  it('finds an issue that got its beginner label long after it was opened', async () => {
+    const { user } = await createAgent();
+    await follow(user.id, { followedMinutesAgo: 5 * 24 * 60 });
+    await OrgFollow.updateMany({}, { lastCheckedAt: new Date(minutesAgo(15)) });
+    mockOrgSearch([orgIssue(5, minutesAgo(3 * 24 * 60), { updated_at: minutesAgo(2) })]);
+
+    expect(await checkOrgIssues()).toBe(1);
+    const { q, sort } = githubClient.get.mock.calls[0][1].params;
+    expect(q).toContain('updated:>=');
+    expect(sort).toBe('updated');
+  });
+
+  it('only accepts issues young enough that their notification cannot have expired', async () => {
+    // Otherwise an issue announced long ago would be announced again after the TTL index deleted the record
+    expect(MAX_ISSUE_AGE_DAYS).toBeLessThan(NOTIFICATION_TTL_DAYS);
+
+    const { user } = await createAgent();
+    await follow(user.id);
+    mockOrgSearch([]);
+    const now = new Date();
+    await checkOrgIssues(now);
+
+    const created = /created:>(\S+)/.exec(githubClient.get.mock.calls[0][1].params.q)[1];
+    expect((now - Date.parse(created)) / 86_400_000).toBeCloseTo(MAX_ISSUE_AGE_DAYS, 1);
+  });
+
+  it('does not announce issues again that an earlier summary already counted', async () => {
+    const { user } = await createAgent();
+    await follow(user.id);
+    const all = Array.from({ length: 8 }, (_, i) => orgIssue(i + 1, minutesAgo(10 - i)));
+    mockOrgSearch(all);
+    await checkOrgIssues();
+    mockOrgSearch(all.slice(3)); // the window moved on: 4 and 5 were sent alone, 6 to 8 in the summary
+
+    expect(await checkOrgIssues()).toBe(0);
+    expect(await Notification.countDocuments()).toBe(6);
+  });
+
+  it('sends every new issue once, even when two runs overlap', async () => {
+    const { user } = await createAgent();
+    await follow(user.id);
+    mockOrgSearch([orgIssue(5, minutesAgo(2))]);
+
+    await Promise.all([checkOrgIssues(), checkOrgIssues()]);
+    expect(await Notification.countDocuments({ user: user.id })).toBe(1);
+  });
+
+  it('stores a message for very long names instead of failing forever', async () => {
+    const { user } = await createAgent();
+    await follow(user.id);
+    const repository_url = `https://api.github.com/repos/${'a'.repeat(39)}/${'b'.repeat(100)}`;
+    mockOrgSearch([orgIssue(5, minutesAgo(2), { title: 'c'.repeat(250), repository_url })]);
+
+    expect(await checkOrgIssues()).toBe(1);
+  });
+});
+
+describe('checkOrgIssues: keeping up', () => {
+  it('moves past a burst larger than one page instead of reading the same page forever', async () => {
+    const { user } = await createAgent();
+    const f = await follow(user.id);
+    const last = new Date(minutesAgo(40));
+    mockOrgSearch([orgIssue(1, minutesAgo(50), { updated_at: last.toISOString() })], 250);
+
+    await checkOrgIssues();
+    await checkOrgIssues();
+
+    // The second search starts exactly where the first page ended
+    const q = githubClient.get.mock.calls[1][1].params.q;
+    expect(q).toContain(`updated:>=${last.toISOString().replace(/\.\d+Z$/, 'Z')}`);
+    expect((await OrgFollow.findById(f.id)).lastCheckedAt.getTime()).toBeGreaterThan(last.getTime());
+  });
+
+  it('is not held back by a suspended follower', async () => {
+    const gone = await createAgent();
+    const active = await createAgent();
+    const stuck = await follow(gone.user.id, { followedMinutesAgo: 60 * 24 * 60 });
+    await follow(active.user.id);
+    await User.updateOne({ _id: gone.user.id }, { status: 'suspended' });
+    mockOrgSearch([]);
+
+    const before = Date.now();
+    await checkOrgIssues();
+    expect((await OrgFollow.findById(stuck.id)).lastCheckedAt.getTime()).toBeGreaterThanOrEqual(before);
+    expect(await Notification.countDocuments()).toBe(0);
+  });
+
+  it('gives organizations that always fail no priority over the others', async () => {
+    const { user } = await createAgent();
+    for (let i = 0; i < 20; i++) await follow(user.id, { org: `broken${i}`, followedMinutesAgo: 500 });
+    await follow(user.id, { org: 'acme', followedMinutesAgo: 60 }); // the 21st: only 20 are checked per run
+    githubClient.get.mockImplementation(async (url, config) => {
+      if (config.params.q.includes('org:broken')) throw githubError(422);
+      return { data: { total_count: 1, items: [orgIssue(5, minutesAgo(2))] } };
+    });
+
+    expect(await checkOrgIssues(new Date(Date.now() - 1000))).toBe(0);
+    expect(await checkOrgIssues()).toBe(1);
   });
 });
 

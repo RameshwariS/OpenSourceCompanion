@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { rankIssues, scoreIssue, WEIGHTS } from '../src/services/recommendationScoring.js';
+import { rankIssues, scoreIssue, spreadRepositories, WEIGHTS } from '../src/services/recommendationScoring.js';
 
 const NOW = new Date('2026-03-10T00:00:00Z');
 
@@ -19,7 +19,12 @@ const label = (name) => ({ name, color: 'ffffff' });
 
 describe('scoreIssue', () => {
   it('scores zero when nothing matches', () => {
-    expect(scoreIssue(issue(), profile(), NOW)).toEqual({ score: 0, reasons: [] });
+    expect(scoreIssue(issue(), profile(), NOW)).toEqual({
+      score: 0,
+      reasons: [],
+      cautions: [],
+      matchesProfile: false,
+    });
   });
 
   it('gives +5 for a language match, ignoring case', () => {
@@ -83,6 +88,50 @@ describe('scoreIssue', () => {
     );
     expect(result.score).toBe(5 + 5 + 4 + 2 + 2 + 1);
     expect(result.reasons).toHaveLength(6);
+  });
+});
+
+describe('scoreIssue: honesty', () => {
+  it('gives unknown difficulty no points, never calls it beginner-friendly, and says so', () => {
+    const { score, reasons, cautions } = scoreIssue(issue({ difficulty: 'unknown' }), profile(), NOW);
+    expect(score).toBe(0);
+    expect(reasons.join(' ')).not.toMatch(/beginner/i);
+    expect(cautions.join(' ')).toMatch(/no difficulty label/i);
+  });
+
+  it('ranks an assigned issue below the same issue without an assignee, and explains why', () => {
+    const [first, second] = rankIssues(
+      [issue({ githubId: 1, assigneesCount: 1, difficulty: 'beginner' }), issue({ githubId: 2, assigneesCount: 0, difficulty: 'beginner' })],
+      profile(),
+      NOW,
+    );
+    expect([first.githubId, second.githubId]).toEqual([2, 1]);
+    expect(second.score - first.score).toBe(WEIGHTS.alreadyAssigned);
+    expect(second.cautions.join(' ')).toMatch(/already assigned/);
+    expect(first.cautions).toEqual([]);
+  });
+
+  it('does not treat unknown assignment as assigned', () => {
+    expect(scoreIssue(issue({ assigneesCount: null }), profile(), NOW).score).toBe(0);
+  });
+
+  it('separates personal matches from issues that are merely popular or fresh', () => {
+    const generic = issue({ difficulty: 'beginner', stars: 50_000, updatedAt: '2026-03-09T00:00:00Z' });
+    expect(scoreIssue(generic, profile(), NOW).matchesProfile).toBe(false);
+    expect(scoreIssue(generic, profile({ languages: ['Go'] }), NOW).matchesProfile).toBe(true);
+    expect(scoreIssue(generic, profile({ activityLanguages: ['Go'] }), NOW).matchesProfile).toBe(true);
+  });
+
+  it('copes with an issue whose language is unknown', () => {
+    expect(scoreIssue(issue({ language: null }), profile({ languages: ['Go'] }), NOW).matchesProfile).toBe(false);
+  });
+});
+
+describe('spreadRepositories', () => {
+  it('moves the surplus of one repository to the end without losing anything', () => {
+    const from = (repoFullName, ids) => ids.map((githubId) => issue({ repoFullName, githubId }));
+    const ranked = [...from('acme/busy', [1, 2, 3, 4, 5]), ...from('acme/quiet', [6])];
+    expect(spreadRepositories(ranked, 3).map((i) => i.githubId)).toEqual([1, 2, 3, 6, 4, 5]);
   });
 });
 
