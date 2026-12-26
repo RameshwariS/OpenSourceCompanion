@@ -7,7 +7,7 @@ export default function GuestRoute() {
   const { user, isLoading } = useAuth();
   const { state } = useLocation();
 
-  if (isLoading) return <p className="py-20 text-center text-slate-500">Loading…</p>;
+  if (isLoading) return <p className="py-20 text-center text-ink-muted">Loading…</p>;
   if (user) return <Navigate to={state?.from ?? '/dashboard'} replace />;
 
   return <Outlet />;

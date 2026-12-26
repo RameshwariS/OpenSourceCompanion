@@ -9,9 +9,9 @@ const show = (overrides) => render(<IssueCard issue={makeIssue(overrides)} />, {
 
 describe('DifficultyBadge', () => {
   it.each([
-    ['beginner', 'Beginner'],
-    ['intermediate', 'Intermediate'],
-    ['advanced', 'Advanced'],
+    ['beginner', 'Easy trail'],
+    ['intermediate', 'Medium trail'],
+    ['advanced', 'Hard trail'],
     ['unknown', 'Difficulty unknown'],
     ['something-new', 'Difficulty unknown'],
     [undefined, 'Difficulty unknown'],

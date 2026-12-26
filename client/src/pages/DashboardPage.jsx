@@ -5,16 +5,38 @@ import { getErrorMessage } from '../utils/getErrorMessage';
 import { OAUTH_ERRORS } from '../utils/oauthErrors';
 import ActivityHeatmap from '../components/ActivityHeatmap';
 import GitHubButton from '../components/GitHubButton';
+import RedPanda from '../components/RedPanda';
 import RecommendedIssues from '../components/RecommendedIssues';
 import StatusChart from '../components/StatusChart';
+import TrailProgress from '../components/TrailProgress';
 import { Skeleton } from '../components/Skeleton';
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+    <div className="card p-4">
       <p className="text-2xl font-bold">{value ?? '–'}</p>
-      <p className="text-xs text-slate-500">{label}</p>
+      <p className="text-xs text-ink-muted">{label}</p>
     </div>
+  );
+}
+
+/** What someone sees until they track their first issue */
+function FirstSteps() {
+  return (
+    <section aria-labelledby="first-steps" className="card mt-6 flex flex-col items-center gap-6 p-6 sm:flex-row">
+      <RedPanda className="h-36 w-36 shrink-0" />
+      <div className="w-full">
+        <h2 id="first-steps" className="text-xl font-bold">Your first contribution starts here</h2>
+        <p className="mt-1 text-ink-muted">Take it one step at a time. We will keep track of where you are.</p>
+        <div className="mt-6 max-w-md">
+          <TrailProgress reached={0} detailed />
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link to="/issues" className="btn btn-primary">Find an issue</Link>
+          <Link to="/guides/first-open-source-contribution" className="btn btn-secondary">Read the guide</Link>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -31,21 +53,23 @@ export default function DashboardPage() {
 
   return (
     <section className="mx-auto max-w-4xl">
-      <h1 className="text-2xl font-bold tracking-tight">Welcome back, {user.name}</h1>
+      <h1 className="text-3xl font-extrabold">Welcome, {user.name}</h1>
 
       {oauthError && (
-        <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{oauthError}</p>
+        <p role="alert" className="notice notice-danger mt-4">{oauthError}</p>
       )}
       {justLinked && (
-        <p role="status" className="mt-4 rounded-md bg-emerald-50 p-3 text-sm text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+        <p role="status" className="notice notice-info mt-4">
           GitHub account connected.
         </p>
       )}
 
-      <h2 className="mt-8 text-lg font-semibold">Your contributions</h2>
+      {tracking?.total === 0 && <FirstSteps />}
+
+      <h2 className="mt-8 text-lg font-bold">Your contributions</h2>
       {isLoading && <Skeleton className="mt-3 h-24 w-full" />}
       {isError && (
-        <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{getErrorMessage(error)}</p>
+        <p role="alert" className="notice notice-danger mt-3">{getErrorMessage(error)}</p>
       )}
 
       {data && (
@@ -57,24 +81,24 @@ export default function DashboardPage() {
             <Stat label="Repositories tracked" value={tracking.repositories} />
           </div>
 
-          <h2 className="mt-8 text-lg font-semibold">Contribution activity</h2>
-          <div className="mt-3 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+          <h2 className="mt-8 text-lg font-bold">Contribution activity</h2>
+          <div className="card mt-3 p-4">
             {!github.connected && (
               <div className="text-sm">
-                <p className="mb-3 text-slate-600 dark:text-slate-400">Connect GitHub to see your pull requests and activity here.</p>
+                <p className="mb-3 text-ink-muted">Connect GitHub to see your pull requests and activity here.</p>
                 <div className="w-48">
                   <GitHubButton href="/api/auth/github/link">Connect GitHub</GitHubButton>
                 </div>
               </div>
             )}
             {github.connected && !github.available && (
-              <p className="text-sm text-amber-700 dark:text-amber-300">GitHub data is temporarily unavailable (rate limit). Please try again in a minute.</p>
+              <p className="text-sm text-warning">GitHub data is temporarily unavailable (rate limit). Please try again in a minute.</p>
             )}
-            {github.available && !github.activity && <p className="text-sm text-slate-500">Activity is unavailable right now.</p>}
+            {github.available && !github.activity && <p className="text-sm text-ink-muted">Activity is unavailable right now.</p>}
             {github.available && github.activity && (
               <>
                 <ActivityHeatmap days={github.activity.days} total={github.activity.total} />
-                <p className="mt-3 text-xs text-slate-500">
+                <p className="mt-3 text-xs text-ink-muted">
                   {github.activity.total} activities in the last 13 weeks on other people's repositories (PRs, reviews, issues, comments).
                   GitHub only exposes your last 90 days or 300 events.
                 </p>
@@ -84,8 +108,8 @@ export default function DashboardPage() {
 
           {tracking.total > 0 && (
             <>
-              <h2 className="mt-8 text-lg font-semibold">Tracked issues by status</h2>
-              <div className="mt-3 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <h2 className="mt-8 text-lg font-bold">Tracked issues by status</h2>
+              <div className="card mt-3 p-4">
                 <StatusChart byStatus={tracking.byStatus} />
               </div>
             </>
@@ -94,8 +118,8 @@ export default function DashboardPage() {
       )}
 
       <div className="mt-8 flex items-baseline justify-between gap-3">
-        <h2 className="text-lg font-semibold">Recommended issues</h2>
-        <Link to="/recommended" className="text-sm text-emerald-500 hover:underline">See more →</Link>
+        <h2 className="text-lg font-bold">Recommended issues</h2>
+        <Link to="/recommended" className="link text-sm">See more →</Link>
       </div>
       <div className="mt-3">
         <RecommendedIssues limit={8} />

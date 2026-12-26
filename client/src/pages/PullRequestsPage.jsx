@@ -22,7 +22,7 @@ export default function PullRequestsPage() {
   if (isError && error.response?.data?.code === 'GITHUB_NOT_CONNECTED') {
     return (
       <div className="mx-auto max-w-xl">
-        <EmptyState title="Connect GitHub to track your pull requests" description="We read your public pull requests. We never ask for write access.">
+        <EmptyState heading="h1" title="Connect GitHub to track your pull requests" description="We read your public pull requests. We never ask for write access.">
           <div className="mx-auto w-48">
             <GitHubButton href="/api/auth/github/link">Connect GitHub</GitHubButton>
           </div>
@@ -36,11 +36,11 @@ export default function PullRequestsPage() {
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight">Pull requests</h1>
+        <h1 className="text-3xl font-extrabold">Pull requests</h1>
         <button
           onClick={() => refresh.mutate()}
           disabled={refresh.isPending}
-          className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:hover:bg-slate-800"
+          className="btn btn-secondary px-3 py-1.5"
         >
           {refresh.isPending ? 'Refreshing…' : 'Refresh from GitHub'}
         </button>
@@ -49,7 +49,7 @@ export default function PullRequestsPage() {
       {isLoading && <Skeleton className="mt-6 h-40 w-full" />}
 
       {isError && (
-        <p role="alert" className="mt-6 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="notice notice-danger mt-6">
           {getErrorMessage(error)}
         </p>
       )}
@@ -63,27 +63,27 @@ export default function PullRequestsPage() {
               ['Open', data.stats.open],
               ['Closed', data.stats.closed],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+              <div key={label} className="card p-3">
                 <dd className="text-2xl font-bold">{value}</dd>
-                <dt className="text-xs text-slate-500">{label}</dt>
+                <dt className="text-xs text-ink-muted">{label}</dt>
               </div>
             ))}
           </dl>
 
           {data.stale && (
-            <p className="mt-4 rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <p className="notice notice-warning mt-4">
               GitHub is rate-limiting us, so this data may be slightly out of date.
             </p>
           )}
 
-          <div role="tablist" aria-label="Filter pull requests" className="mt-6 flex gap-1 border-b border-slate-200 dark:border-slate-800">
+          <div role="tablist" aria-label="Filter pull requests" className="mt-6 flex gap-1 border-b border-line">
             {TABS.map((t) => (
               <button
                 key={t.value}
                 role="tab"
                 aria-selected={tab === t.value}
                 onClick={() => setTab(t.value)}
-                className={`px-3 py-2 text-sm ${tab === t.value ? 'border-b-2 border-emerald-500 font-medium' : 'text-slate-500'}`}
+                className={`px-3 py-2 text-sm ${tab === t.value ? 'border-b-2 border-primary font-medium' : 'text-ink-muted'}`}
               >
                 {t.label}
               </button>
@@ -97,17 +97,17 @@ export default function PullRequestsPage() {
           ) : (
             <ul className="mt-4 space-y-3">
               {items.map((p) => (
-                <li key={p.githubId} className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+                <li key={p.githubId} className="card p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-xs text-slate-500">{p.repoFullName}</p>
-                      <a href={p.htmlUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 block font-medium hover:text-emerald-500 hover:underline">
-                        {p.title} <span className="font-normal text-slate-500">#{p.number}</span>
+                      <p className="truncate text-xs text-ink-muted">{p.repoFullName}</p>
+                      <a href={p.htmlUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 block font-medium hover:text-primary hover:underline">
+                        {p.title} <span className="font-normal text-ink-muted">#{p.number}</span>
                       </a>
                     </div>
                     <PullRequestState state={p.state} draft={p.draft} />
                   </div>
-                  <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                  <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
                     <span>Opened {timeAgo(p.createdAt)}</span>
                     <span>Updated {timeAgo(p.updatedAt)}</span>
                     {p.mergedAt && <span>Merged {timeAgo(p.mergedAt)}</span>}
@@ -119,11 +119,11 @@ export default function PullRequestsPage() {
           )}
 
           {data.truncated && (
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-ink-muted">
               Showing your {data.items.length} most recently updated pull requests. The totals above include all of them.
             </p>
           )}
-          <p className="mt-2 text-xs text-slate-500">Data is cached for up to 15 minutes. Review status is shown for up to 10 open pull requests.</p>
+          <p className="mt-2 text-xs text-ink-muted">Data is cached for up to 15 minutes. Review status is shown for up to 10 open pull requests.</p>
         </>
       )}
     </section>

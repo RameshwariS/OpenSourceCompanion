@@ -1,11 +1,5 @@
-// Dark mode needs lighter greens for "more activity", light mode needs darker ones.
-const LEVELS = [
-  'bg-slate-200 dark:bg-slate-800',
-  'bg-emerald-200 dark:bg-emerald-900',
-  'bg-emerald-400 dark:bg-emerald-700',
-  'bg-emerald-500 dark:bg-emerald-500',
-  'bg-emerald-700 dark:bg-emerald-300',
-];
+// In dark mode "more activity" gets lighter instead of darker. The tokens take care of that.
+const LEVELS = ['bg-sunken-strong', 'bg-heat-1', 'bg-heat-2', 'bg-heat-3', 'bg-heat-4'];
 const level = (count) => (count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4);
 
 // `days` is oldest-first, ending today. Columns are weeks, rows are Sunday..Saturday.

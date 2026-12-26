@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import FormField from '../components/FormField';
 import GitHubButton from '../components/GitHubButton';
+import RedPanda from '../components/RedPanda';
 import { getErrorMessage } from '../utils/getErrorMessage';
 
 export default function RegisterPage() {
@@ -30,10 +31,12 @@ export default function RegisterPage() {
 
   return (
     <section className="mx-auto max-w-sm">
-      <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
+      <RedPanda className="mx-auto h-32 w-32" />
+      <h1 className="mt-2 text-center text-3xl font-extrabold">Create your account</h1>
+      <p className="mt-1 text-center text-ink-muted">Then we will help you find your first issue.</p>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="notice notice-danger mt-4">
           {error}
         </p>
       )}
@@ -53,7 +56,7 @@ export default function RegisterPage() {
             name="role"
             value={form.role}
             onChange={update}
-            className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+            className="field mt-1 w-full"
           >
             <option value="contributor">Contributor (I want to contribute)</option>
             <option value="maintainer">Maintainer (I maintain a project)</option>
@@ -63,18 +66,18 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-60"
+          className="btn btn-primary w-full"
         >
           {submitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
 
-      <div className="my-6 text-center text-xs uppercase tracking-wide text-slate-500">or</div>
+      <div className="my-6 text-center text-xs uppercase tracking-wide text-ink-muted">or</div>
       <GitHubButton />
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-ink-muted">
         Already have an account?{' '}
-        <Link to="/login" state={location.state} className="text-emerald-500 hover:underline">
+        <Link to="/login" state={location.state} className="link">
           Log in
         </Link>
       </p>

@@ -30,7 +30,7 @@ function toParams(form) {
 }
 
 const input =
-  'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900';
+  'field mt-1 w-full';
 
 export default function IssueFilters({ initial, onSearch }) {
   const [form, setForm] = useState(() => toForm(initial));
@@ -47,7 +47,7 @@ export default function IssueFilters({ initial, onSearch }) {
         e.preventDefault();
         onSearch(toParams(form));
       }}
-      className="rounded-lg border border-slate-200 p-4 dark:border-slate-800"
+      className="card p-4"
     >
       <label htmlFor="q" className="block text-sm font-medium">
         Search issues
@@ -103,7 +103,7 @@ export default function IssueFilters({ initial, onSearch }) {
           <div>
             <label htmlFor="minStars" className="block text-sm font-medium">Minimum repository stars</label>
             <input id="minStars" name="minStars" type="number" min="0" value={form.minStars} onChange={update} aria-describedby="minStars-help" className={input} />
-            <p id="minStars-help" className="mt-1 text-xs text-slate-500">
+            <p id="minStars-help" className="mt-1 text-xs text-ink-muted">
               Applied to one page of results at a time, so pages can be short or empty.
             </p>
           </div>
@@ -111,10 +111,10 @@ export default function IssueFilters({ initial, onSearch }) {
       </details>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="submit" className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500">
+        <button type="submit" className="btn btn-primary">
           Search
         </button>
-        <button type="button" onClick={() => onSearch({})} className="text-sm text-slate-500 hover:underline">
+        <button type="button" onClick={() => onSearch({})} className="text-sm text-ink-muted hover:underline">
           Clear filters
         </button>
       </div>

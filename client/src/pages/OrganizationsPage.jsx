@@ -37,12 +37,12 @@ export default function OrganizationsPage() {
 
   return (
     <section className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-bold tracking-tight">Organizations</h1>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <h1 className="text-3xl font-extrabold">Organizations</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Follow a GitHub organization and we'll tell you about new issues that look beginner-friendly, judging by their labels.
         This covers issues opened after you follow, including those that get a beginner label within {LABEL_WINDOW_DAYS} days.
       </p>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="mt-2 text-xs text-ink-muted">
         We check GitHub on a schedule, usually every 15 minutes and less often when many organizations are followed, so
         notifications are not instant.
       </p>
@@ -54,39 +54,39 @@ export default function OrganizationsPage() {
         <button
           type="submit"
           disabled={follow.isPending}
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-60"
+          className="btn btn-primary"
         >
           {follow.isPending ? 'Checking…' : 'Follow'}
         </button>
       </form>
       {formError && (
-        <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="notice notice-danger mt-3">
           {formError}
         </p>
       )}
 
-      <h2 className="mt-8 text-lg font-semibold">You follow</h2>
+      <h2 className="mt-8 text-lg font-bold">You follow</h2>
       {isLoading && <Skeleton className="mt-3 h-20 w-full" />}
-      {isError && <p role="alert" className="mt-3 text-sm text-red-600">{getErrorMessage(error)}</p>}
+      {isError && <p role="alert" className="mt-3 text-sm text-danger">{getErrorMessage(error)}</p>}
       {data?.length === 0 && (
         <div className="mt-3">
           <EmptyState title="You are not following any organizations" description="Add one above to hear about its new beginner-friendly issues." />
         </div>
       )}
       {data?.length > 0 && (
-        <ul className="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+        <ul className="card mt-3 divide-y divide-line">
           {data.map((f) => (
             <li key={f.id} className="flex items-center justify-between gap-3 p-3 text-sm">
               <div className="flex min-w-0 items-center gap-3">
                 {f.avatarUrl && <img src={f.avatarUrl} alt="" loading="lazy" className="h-8 w-8 rounded" />}
                 <div className="min-w-0">
-                  <Link to={`/issues?org=${encodeURIComponent(f.org)}&difficulty=beginner&sort=created`} className="font-medium hover:text-emerald-500 hover:underline">
+                  <Link to={`/issues?org=${encodeURIComponent(f.org)}&difficulty=beginner&sort=created`} className="font-medium hover:text-primary hover:underline">
                     {f.org}
                   </Link>
-                  <p className="text-xs text-slate-500">Following since {timeAgo(f.followedAt)}</p>
+                  <p className="text-xs text-ink-muted">Following since {timeAgo(f.followedAt)}</p>
                 </div>
               </div>
-              <button onClick={() => unfollow.mutate(f.org)} disabled={unfollow.isPending} className="text-xs text-slate-500 hover:underline disabled:opacity-60">
+              <button onClick={() => unfollow.mutate(f.org)} disabled={unfollow.isPending} className="text-xs text-ink-muted hover:underline disabled:opacity-60">
                 Unfollow
               </button>
             </li>

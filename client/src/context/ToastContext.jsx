@@ -1,19 +1,26 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import RedPanda from '../components/RedPanda';
 
 const ToastContext = createContext(null);
+
+const TOAST_STYLE = {
+  success: 'bg-primary text-on-primary',
+  error: 'bg-danger text-on-danger',
+  celebrate: 'border border-line bg-surface text-ink',
+};
 
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const nextId = useRef(0);
 
-  const show = useCallback((message, type) => {
+  const show = useCallback((message, type, { celebrate = false } = {}) => {
     const id = nextId.current++;
-    setToasts((t) => [...t, { id, message, type }]);
+    setToasts((t) => [...t, { id, message, type, celebrate }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4000);
   }, []);
 
   const value = useMemo(
-    () => ({ success: (m) => show(m, 'success'), error: (m) => show(m, 'error') }),
+    () => ({ success: (m, options) => show(m, 'success', options), error: (m) => show(m, 'error') }),
     [show],
   );
 
@@ -26,8 +33,9 @@ export function ToastProvider({ children }) {
           <div
             key={t.id}
             role="status"
-            className={`rounded-md px-4 py-3 text-sm text-white shadow-lg ${t.type === 'error' ? 'bg-red-600' : 'bg-emerald-600'}`}
+            className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${TOAST_STYLE[t.celebrate ? 'celebrate' : t.type]}`}
           >
+            {t.celebrate && <RedPanda flag className="h-14 w-14 shrink-0" />}
             {t.message}
           </div>
         ))}

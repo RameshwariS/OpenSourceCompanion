@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { apiUrl } from '../api/client';
 
 const action =
-  'shrink-0 rounded-md border border-slate-300 px-3 py-1 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800';
+  'btn btn-secondary btn-sm shrink-0';
 
 /** A real browser navigation, not a <Link>: the server redirects to github.com. */
 export function ConnectGithubLink({ children = 'Connect GitHub', className = action }) {
@@ -17,14 +17,14 @@ function Requirement({ met, title, detail, children }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-2">
       <div className="flex min-w-0 items-start gap-2 text-sm">
-        <span aria-hidden="true" className={met ? 'text-emerald-600' : 'text-amber-600'}>
+        <span aria-hidden="true" className={met ? 'text-primary' : 'text-warning'}>
           {met ? '✓' : '○'}
         </span>
         <div>
           <p className="font-medium">
-            {title} <span className="font-normal text-slate-500">· {met ? 'Ready' : 'Missing'}</span>
+            {title} <span className="font-normal text-ink-muted">· {met ? 'Ready' : 'Missing'}</span>
           </p>
-          <p className="text-xs text-slate-500">{detail}</p>
+          <p className="text-xs text-ink-muted">{detail}</p>
         </div>
       </div>
       {!met && children}
@@ -36,7 +36,7 @@ function Requirement({ met, title, detail, children }) {
 export default function AIRequirements({ status, showKeyAction = true }) {
   const { key, github } = status;
   return (
-    <ul aria-label="AI requirements" className="divide-y divide-slate-200 dark:divide-slate-800">
+    <ul aria-label="AI requirements" className="divide-y divide-line">
       <Requirement
         met={key.configured}
         title="AI provider key"

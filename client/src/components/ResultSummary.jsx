@@ -10,11 +10,11 @@ export default function ResultSummary({ data, starsFiltered }) {
   const { totalCount, totalAvailable, totalIsUpperBound } = pagination;
 
   return (
-    <div className="text-sm text-slate-600 dark:text-slate-400">
+    <div className="text-sm text-ink-muted">
       {totalIsUpperBound ? (
         <>
           <p>
-            <strong className="font-semibold text-slate-900 dark:text-slate-100">
+            <strong className="font-semibold text-ink">
               Showing {items.length} of the {count(receivedCount, 'issue')} on this page
             </strong>
           </p>
@@ -28,7 +28,7 @@ export default function ResultSummary({ data, starsFiltered }) {
         </>
       ) : (
         <p>
-          <strong className="font-semibold text-slate-900 dark:text-slate-100">{count(totalCount, 'open issue')}</strong>{' '}
+          <strong className="font-semibold text-ink">{count(totalCount, 'open issue')}</strong>{' '}
           found
         </p>
       )}

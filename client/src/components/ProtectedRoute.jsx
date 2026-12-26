@@ -9,7 +9,7 @@ export default function ProtectedRoute({ roles }) {
   const { user, isLoading } = useAuth();
   const location = useLocation();
 
-  if (isLoading) return <p className="py-20 text-center text-slate-500">Loading…</p>;
+  if (isLoading) return <p className="py-20 text-center text-ink-muted">Loading…</p>;
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
   if (roles && !roles.includes(user.role)) return <Navigate to="/dashboard" replace />;
 

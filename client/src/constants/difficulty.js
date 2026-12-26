@@ -1,18 +1,19 @@
-// Same values as DIFFICULTIES in the backend. `meaning` mirrors the rules in difficulty.service.js.
+// Same values as DIFFICULTIES in the backend, with friendlier names. DifficultyBadge adds "trail" to them.
+// `meaning` mirrors the rules in difficulty.service.js.
 export const DIFFICULTIES = [
   {
     value: 'beginner',
-    label: 'Beginner',
+    label: 'Easy',
     meaning: 'Has a label such as “good first issue”, “first-timers-only”, “beginner” or “easy”.',
   },
   {
     value: 'intermediate',
-    label: 'Intermediate',
+    label: 'Medium',
     meaning: 'Has “help wanted”, “medium” or “intermediate”, and no beginner label.',
   },
   {
     value: 'advanced',
-    label: 'Advanced',
+    label: 'Hard',
     meaning: 'Has “hard”, “difficult”, “complex”, “advanced” or “expert”, even next to a beginner label.',
   },
   {

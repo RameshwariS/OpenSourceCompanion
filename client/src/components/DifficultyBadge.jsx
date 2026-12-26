@@ -1,21 +1,26 @@
 import { DIFFICULTY_LABEL } from '../constants/difficulty';
 
-const STYLES = {
-  beginner: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
-  intermediate: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-  advanced: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
-  unknown: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+// Trail signs use a shape next to the colour, so the level is clear without seeing the colour
+const LEVELS = {
+  beginner: { style: 'bg-easy-soft text-easy', shape: <circle cx="5" cy="5" r="4" /> },
+  intermediate: { style: 'bg-medium-soft text-medium', shape: <rect x="1.5" y="1.5" width="7" height="7" /> },
+  advanced: { style: 'bg-hard-soft text-hard', shape: <path d="M5 0 10 5 5 10 0 5Z" /> },
 };
 
 export default function DifficultyBadge({ difficulty }) {
   // Anything we don't recognise is unknown. It must never look like a rating.
-  const level = STYLES[difficulty] ? difficulty : 'unknown';
+  const level = LEVELS[difficulty];
   return (
     <span
       title="Estimated from issue labels. Not an official GitHub rating."
-      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${STYLES[level]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${level?.style ?? 'bg-sunken text-ink'}`}
     >
-      {level === 'unknown' ? 'Difficulty unknown' : DIFFICULTY_LABEL[level]}
+      {level && (
+        <svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true" focusable="false" className="h-2 w-2">
+          {level.shape}
+        </svg>
+      )}
+      {level ? `${DIFFICULTY_LABEL[difficulty]} trail` : 'Difficulty unknown'}
     </span>
   );
 }

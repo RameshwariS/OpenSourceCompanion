@@ -47,7 +47,7 @@ export function useNotificationSocket() {
       queryClient.setQueryData(['notifications'], (old) =>
         old ? { items: [n, ...old.items].slice(0, 20), unreadCount: old.unreadCount + 1 } : old,
       );
-      toast.success(n.message);
+      toast.success(n.message, { celebrate: n.type === 'pr_merged' });
     });
     // After a reconnect we may have missed events, so load the truth from the server
     socket.on('connect', () => queryClient.invalidateQueries({ queryKey: ['notifications'] }));

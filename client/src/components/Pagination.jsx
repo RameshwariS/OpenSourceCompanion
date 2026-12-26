@@ -7,7 +7,7 @@ export default function Pagination({ page, totalPages, onChange }) {
   const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
   const base = 'rounded-md border px-3 py-1.5 text-sm disabled:opacity-40';
-  const idle = 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800';
+  const idle = 'border-line-strong bg-surface hover:bg-sunken';
 
   return (
     <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-1">
@@ -19,7 +19,7 @@ export default function Pagination({ page, totalPages, onChange }) {
           key={p}
           onClick={() => onChange(p)}
           aria-current={p === page ? 'page' : undefined}
-          className={`${base} ${p === page ? 'border-emerald-600 bg-emerald-600 text-white' : idle}`}
+          className={`${base} ${p === page ? 'border-primary bg-primary text-on-primary' : idle}`}
         >
           {p}
         </button>

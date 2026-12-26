@@ -30,7 +30,7 @@ The homepage describes the actual product with `WebSite` and `SoftwareApplicatio
 
 ## GEO and content strategy
 
-The homepage consistently identifies OpenSourceCompanion as a beginner-focused GitHub issue discovery and contribution tracking platform. It explains its audience, the role of estimated issue difficulty, its contribution workflow, and how it complements GitHub search. The unsupported “developers shipping PRs every day” claim was removed. The guide gives practical steps for project selection, issue evaluation, submitting focused changes, and responding to review. `client/public/llms.txt` summarizes only verified product behavior and links to the homepage, guide, issue browser, and repository. `llms.txt` is informational, not an indexing or ranking guarantee.
+The homepage consistently identifies the product (named once, in `client/src/config/brand.js`) as a beginner-focused GitHub issue discovery and contribution tracking platform. It explains its audience, the role of estimated issue difficulty, its contribution workflow, and how it complements GitHub search. The unsupported “developers shipping PRs every day” claim was removed. The guide gives practical steps for project selection, issue evaluation, submitting focused changes, and responding to review. `client/public/llms.txt` summarizes only verified product behavior and links to the homepage, guide, issue browser, and repository. `llms.txt` is informational, not an indexing or ranking guarantee.
 
 ## Performance and accessibility
 
