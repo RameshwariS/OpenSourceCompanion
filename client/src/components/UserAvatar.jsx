@@ -8,7 +8,7 @@ export default function UserAvatar({ name, src, size = 'h-16 w-16' }) {
   return (
     <div
       aria-hidden="true"
-      className={`${size} flex items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300`}
+      className={`${size} flex items-center justify-center rounded-full bg-primary-soft font-semibold text-primary`}
     >
       {initials}
     </div>

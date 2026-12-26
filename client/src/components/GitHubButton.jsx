@@ -6,7 +6,7 @@ export default function GitHubButton({ href = '/api/auth/github', children = 'Co
   return (
     <a
       href={apiUrl(href)}
-      className="flex w-full items-center justify-center rounded-md border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+      className="btn btn-secondary w-full"
     >
       {children}
     </a>

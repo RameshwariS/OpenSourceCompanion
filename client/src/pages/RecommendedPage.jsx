@@ -18,8 +18,8 @@ export default function RecommendedPage() {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-bold tracking-tight">Recommended for you</h1>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <h1 className="text-3xl font-extrabold">Recommended for you</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Issues are scored with simple, transparent rules. Issues you already track or bookmarked are hidden.
       </p>
 
@@ -28,19 +28,19 @@ export default function RecommendedPage() {
       </div>
 
       {data?.weights && (
-        <details className="mt-8 rounded-lg border border-slate-200 p-4 text-sm dark:border-slate-800">
+        <details className="card mt-8 p-4 text-sm">
           <summary className="cursor-pointer font-medium">How the score works</summary>
           <table className="mt-3 w-full text-left">
             <tbody>
               {Object.entries(data.weights).map(([key, points]) => (
-                <tr key={key} className="border-t border-slate-100 dark:border-slate-800">
+                <tr key={key} className="border-t border-line">
                   <td className="py-1.5 pr-3">{WEIGHT_LABELS[key]}</td>
                   <td className="py-1.5 text-right font-medium">{points > 0 ? `+${points}` : points}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-ink-muted">
             This is a rule-based estimate, not machine learning. Ties go to the most recently updated issue,
             and at most three issues per repository appear before the others get a turn.
           </p>

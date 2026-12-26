@@ -8,7 +8,7 @@ import BookmarkButton from '../components/BookmarkButton';
 import EmptyState from '../components/EmptyState';
 import { IssueCardSkeleton } from '../components/Skeleton';
 
-const field = 'rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900';
+const field = 'field';
 
 export default function BookmarksPage() {
   const [filters, setFilters] = useState({ sort: 'newest', difficulty: '', language: '', q: '' });
@@ -21,7 +21,7 @@ export default function BookmarksPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-bold tracking-tight">Bookmarks</h1>
+      <h1 className="text-3xl font-extrabold">Bookmarks</h1>
 
       <div className="mt-4 flex flex-wrap gap-3">
         <input name="q" value={filters.q} onChange={update} placeholder="Filter by title or repo" aria-label="Filter by title or repository" className={field} />
@@ -48,7 +48,7 @@ export default function BookmarksPage() {
         )}
 
         {isError && (
-          <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+          <p role="alert" className="notice notice-danger">
             {getErrorMessage(error)}
           </p>
         )}
@@ -59,7 +59,7 @@ export default function BookmarksPage() {
             description={hasFilters ? undefined : 'Save issues you like and they will show up here.'}
           >
             {!hasFilters && (
-              <Link to="/issues" className="text-emerald-500 hover:underline">
+              <Link to="/issues" className="link">
                 Explore issues
               </Link>
             )}

@@ -10,7 +10,7 @@ import { Skeleton } from './Skeleton';
 function AIError({ error }) {
   const { message, fix } = describeAIError(error);
   return (
-    <p role="alert" className="mt-3 rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+    <p role="alert" className="notice notice-warning mt-3">
       {message}{' '}
       {fix === 'key' && <Link to="/settings#ai" className="font-medium underline">Open AI settings</Link>}
       {fix === 'github' && <ConnectGithubLink className="font-medium underline" />}
@@ -28,12 +28,12 @@ export default function IssueAssistant({ issue }) {
   const status = useAIStatus();
 
   return (
-    <section aria-labelledby="ai-heading" className="mt-8 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-      <h2 id="ai-heading" className="font-semibold">Ask AI about this issue</h2>
+    <section aria-labelledby="ai-heading" className="card mt-8 p-4">
+      <h2 id="ai-heading" className="font-bold">Ask AI about this issue</h2>
 
       {!user && (
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          <Link to="/login" state={{ from: location }} className="font-medium text-emerald-600 underline">Sign in</Link> to use AI
+        <p className="mt-2 text-sm text-ink-muted">
+          <Link to="/login" state={{ from: location }} className="link">Sign in</Link> to use AI
           summaries and chat. You also need your own AI provider key and a connected GitHub account.
         </p>
       )}
@@ -41,7 +41,7 @@ export default function IssueAssistant({ issue }) {
       {user && status.isPending && <Skeleton className="mt-3 h-16 w-full" />}
 
       {user && status.isError && (
-        <p role="alert" className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        <p role="alert" className="mt-2 text-sm text-ink-muted">
           We could not check whether AI is set up for your account.{' '}
           <button type="button" onClick={() => status.refetch()} className="font-medium underline">Try again</button>
         </p>
@@ -49,7 +49,7 @@ export default function IssueAssistant({ issue }) {
 
       {status.data && !status.data.ready && (
         <div className="mt-2">
-          <p className="text-sm text-slate-600 dark:text-slate-400">AI summaries and chat need both of these:</p>
+          <p className="text-sm text-ink-muted">AI summaries and chat need both of these:</p>
           <AIRequirements status={status.data} />
         </div>
       )}
@@ -68,14 +68,14 @@ function Summary({ issue }) {
         type="button"
         onClick={() => summarize.run({ owner: issue.owner, repo: issue.repoName, number: issue.number })}
         disabled={summarize.isPending}
-        className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-60"
+        className="btn btn-primary btn-sm"
       >
         {summarize.isPending ? 'Summarizing…' : 'Summarize this issue'}
       </button>
       {summarize.isError && <AIError error={summarize.error} />}
       {summarize.data && (
-        <div className="mt-3 rounded-md border border-emerald-300 bg-emerald-50 p-3 dark:border-emerald-900 dark:bg-emerald-950">
-          <h3 className="mb-2 text-sm font-semibold">AI summary</h3>
+        <div className="rounded-lg border border-line bg-primary-soft mt-3 p-3">
+          <h3 className="mb-2 text-sm font-bold">AI summary</h3>
           <Markdown baseUrl={issue.htmlUrl}>{summarize.data.summary}</Markdown>
         </div>
       )}
@@ -99,7 +99,7 @@ function Chat({ issue, ready }) {
   return (
     <>
       {conversation.isError && (
-        <p role="alert" className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p role="alert" className="mt-3 text-sm text-ink-muted">
           We could not load your earlier messages.{' '}
           <button type="button" onClick={() => conversation.refetch()} className="font-medium underline">Try again</button>
         </p>
@@ -122,7 +122,7 @@ function Chat({ issue, ready }) {
                 <p className="whitespace-pre-wrap break-words text-sm">{pendingQuestion}</p>
               </Message>
               <Message role="assistant">
-                <p role="status" className="animate-pulse text-sm text-slate-500">Thinking… this can take up to a minute.</p>
+                <p role="status" className="animate-pulse text-sm text-ink-muted">Thinking… this can take up to a minute.</p>
               </Message>
             </>
           )}
@@ -142,7 +142,7 @@ function Chat({ issue, ready }) {
         />
       )}
       {ready && (
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-ink-muted">
           AI answers can be wrong. Check them against the project’s own documentation and maintainers.
         </p>
       )}
@@ -152,8 +152,8 @@ function Chat({ issue, ready }) {
 
 function Message({ role, children }) {
   return (
-    <li className={`rounded-md p-3 ${role === 'user' ? 'bg-emerald-50 dark:bg-emerald-950/50' : 'bg-slate-50 dark:bg-slate-900'}`}>
-      <p className="mb-1 text-xs font-semibold text-slate-500">{role === 'user' ? 'You' : 'AI'}</p>
+    <li className={`rounded-md p-3 ${role === 'user' ? 'bg-primary-soft' : 'bg-sunken'}`}>
+      <p className="mb-1 text-xs font-semibold text-ink-muted">{role === 'user' ? 'You' : 'AI'}</p>
       {children}
     </li>
   );
@@ -182,12 +182,12 @@ function QuestionForm({ busy, sending, onAsk, onEdit }) {
         maxLength={3000}
         placeholder="How do I set this repo up?"
         required
-        className="min-w-0 flex-1 rounded-md border border-slate-300 bg-transparent px-3 py-2 text-sm read-only:opacity-60 dark:border-slate-700"
+        className="field min-w-0 flex-1 read-only:opacity-60"
       />
       <button
         type="submit"
         disabled={busy}
-        className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:hover:bg-slate-800"
+        className="btn btn-secondary"
       >
         {sending ? 'Asking…' : 'Ask'}
       </button>

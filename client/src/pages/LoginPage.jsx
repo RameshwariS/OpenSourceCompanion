@@ -32,10 +32,10 @@ export default function LoginPage() {
 
   return (
     <section className="mx-auto max-w-sm">
-      <h1 className="text-2xl font-bold tracking-tight">Log in</h1>
+      <h1 className="text-3xl font-extrabold">Log in</h1>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="notice notice-danger mt-4">
           {error}
         </p>
       )}
@@ -46,18 +46,18 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-60"
+          className="btn btn-primary w-full"
         >
           {submitting ? 'Logging in…' : 'Log in'}
         </button>
       </form>
 
-      <div className="my-6 text-center text-xs uppercase tracking-wide text-slate-500">or</div>
+      <div className="my-6 text-center text-xs uppercase tracking-wide text-ink-muted">or</div>
       <GitHubButton />
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-ink-muted">
         New here?{' '}
-        <Link to="/register" state={location.state} className="text-emerald-500 hover:underline">
+        <Link to="/register" state={location.state} className="link">
           Create an account
         </Link>
       </p>

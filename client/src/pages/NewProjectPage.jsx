@@ -31,14 +31,14 @@ export default function NewProjectPage() {
 
   return (
     <section className="mx-auto max-w-xl">
-      <Link to="/projects" className="text-sm text-slate-500 hover:underline">← Back to projects</Link>
-      <h1 className="mt-4 text-2xl font-bold tracking-tight">List a project</h1>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <Link to="/projects" className="text-sm text-ink-muted hover:underline">← Back to projects</Link>
+      <h1 className="mt-4 text-3xl font-extrabold">List a project</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Enter a public GitHub repository. We fetch its details from GitHub, so there is nothing else to fill in.
       </p>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="notice notice-danger mt-4">
           {error}
         </p>
       )}
@@ -48,14 +48,14 @@ export default function NewProjectPage() {
         <button
           type="submit"
           disabled={register.isPending}
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-60"
+          className="btn btn-primary"
         >
           {register.isPending ? 'Listing…' : 'List project'}
         </button>
       </form>
 
-      <div className="mt-8 rounded-lg border border-slate-200 p-4 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
-        <p className="font-medium text-slate-800 dark:text-slate-200">About verification</p>
+      <div className="card mt-8 p-4 text-sm text-ink-muted">
+        <p className="font-medium text-ink">About verification</p>
         <p className="mt-1">
           If you connected GitHub and you own the repository (or are a public member of its organization), your listing shows
           a <strong>Verified maintainer</strong> badge. Otherwise it appears as "Community listed". To make your organization

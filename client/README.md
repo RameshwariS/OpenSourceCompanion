@@ -1,16 +1,28 @@
-# React + Vite
+# Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React app (Vite, Tailwind CSS v4). See the README in the folder above for the whole project.
 
-Currently, two official plugins are available:
+```bash
+npm run dev      # start the app
+npm run lint
+npm run build    # also writes the guide as static HTML
+npm test         # needs a build first
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## The trail guide theme
 
-## React Compiler
+| To change | Edit |
+| --- | --- |
+| The product name | `src/config/brand.js`, the only place it is written |
+| Colors, light and dark | The tokens at the top of `src/index.css` |
+| Fonts | `--font-heading`, `--font-sans` and `--font-mono` in the same file |
+| Progress steps and success messages | `src/constants/contribution.js` |
+| Difficulty names | `src/constants/difficulty.js` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Rules the theme follows:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Use tokens (`bg-surface`, `text-ink-muted`), never a color value or a stock Tailwind color. `tests/theme.test.js` fails otherwise, and also when a text color no longer meets WCAG AA.
+- Orange is for main actions (`btn-primary`) and progress only. Text on it is dark bark, because cream and white are too light to read there. For small orange text and lines use `accent-strong`.
+- The red panda (`RedPanda.jsx`) is only for onboarding, empty states and success moments.
+- Contour lines (`ContourLines.jsx`) are only for the landing page hero and empty states, and never behind text.
+- Buttons, labels and navigation use the real terms: issue, PR, merge, review. Trail words are for difficulty badges, progress steps and success messages.

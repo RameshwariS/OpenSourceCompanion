@@ -57,6 +57,31 @@ describe('MyContributionsPage', () => {
     expect(column('Merged').queryByText(/Issue 1/)).toBeNull();
   });
 
+  it('shows how far a card is on the trail, and says so when it reaches a new step', async () => {
+    open();
+    await userEvent.selectOptions(await screen.findByLabelText('Move to'), 'pr_opened');
+    expect(await screen.findByText('PR opened. You made it to base camp.')).toBeTruthy();
+    expect(column('PR opened').getByText('Base camp').closest('li').getAttribute('aria-current')).toBe('step');
+
+    await userEvent.selectOptions(await screen.findByLabelText('Move to'), 'merged');
+    expect(await screen.findByText('PR merged. You reached the summit!')).toBeTruthy();
+  });
+
+  it('says nothing about the summit when the server refuses', async () => {
+    open({ [PATCH]: fail(500, 'Something went wrong') });
+    await userEvent.selectOptions(await screen.findByLabelText('Move to'), 'merged');
+    expect(await screen.findByText('Something went wrong')).toBeTruthy();
+    expect(screen.queryByText(/reached the summit/)).toBeNull();
+  });
+
+  it('draws no trail for a closed card, because nobody knows how far it got', async () => {
+    open();
+    expect(await screen.findByRole('list', { name: 'Progress' })).toBeTruthy();
+    await userEvent.selectOptions(screen.getByLabelText('Move to'), 'closed');
+    await waitFor(() => expect(column('Closed').getByText(/Issue 1/)).toBeTruthy());
+    expect(screen.queryByRole('list', { name: 'Progress' })).toBeNull();
+  });
+
   it('moves a card with drag and drop, and ignores a drop on its own column', async () => {
     const server = open();
     await screen.findByLabelText('Move to');

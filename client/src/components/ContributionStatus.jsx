@@ -17,7 +17,7 @@ export default function ContributionStatus({ issue }) {
         type="button"
         disabled={track.isPending}
         onClick={() => track.mutate({ repo: issue.repoFullName, number: issue.number })}
-        className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-60"
+        className="btn btn-primary btn-sm"
       >
         Track issue
       </button>
@@ -33,7 +33,7 @@ export default function ContributionStatus({ issue }) {
         id={`status-${contribution.id}`}
         value={contribution.status}
         onChange={(e) => update.mutate({ id: contribution.id, status: e.target.value })}
-        className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-900"
+        className="field px-2 py-1 text-xs"
       >
         {STATUSES.map((s) => (
           <option key={s.value} value={s.value}>
@@ -45,7 +45,7 @@ export default function ContributionStatus({ issue }) {
         type="button"
         disabled={remove.isPending}
         onClick={() => remove.mutate(contribution.id)}
-        className="text-xs text-slate-500 hover:underline disabled:opacity-60"
+        className="text-xs text-ink-muted hover:underline disabled:opacity-60"
       >
         Stop tracking
       </button>

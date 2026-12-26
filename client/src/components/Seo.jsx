@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { PRODUCT_NAME } from '../config/brand';
 
 export const SITE_ORIGIN = 'https://opensourcecompanion-fam4.onrender.com';
 
@@ -19,14 +20,14 @@ function clean(value, fallback) {
 
 export default function Seo({ title, description, path, type = 'website', robots = 'index,follow,max-image-preview:large', image = `${SITE_ORIGIN}/social-preview.png`, jsonLd }) {
   useEffect(() => {
-    const safeTitle = clean(title, 'OpenSourceCompanion');
-    const safeDescription = clean(description, 'Discover open-source issues and track contributions with OpenSourceCompanion.');
+    const safeTitle = clean(title, PRODUCT_NAME);
+    const safeDescription = clean(description, `Discover open-source issues and track contributions with ${PRODUCT_NAME}.`);
     const safePath = typeof path === 'string' && /^\/(?!\/)[a-zA-Z0-9/_-]*$/.test(path) ? path : null;
     const canonical = safePath ? new URL(safePath, SITE_ORIGIN).href : null;
     document.title = safeTitle;
     upsertMeta('name', 'description', safeDescription);
     upsertMeta('name', 'robots', robots);
-    upsertMeta('property', 'og:site_name', 'OpenSourceCompanion');
+    upsertMeta('property', 'og:site_name', PRODUCT_NAME);
     upsertMeta('property', 'og:type', type);
     upsertMeta('property', 'og:title', safeTitle);
     upsertMeta('property', 'og:description', safeDescription);

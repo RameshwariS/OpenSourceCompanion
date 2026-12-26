@@ -1,12 +1,12 @@
 // Small stroke icons for icon-only buttons. They inherit color from the text
 // (currentColor) and are decorative: the button that wraps them carries the label.
-function Svg({ children, className = 'h-4 w-4' }) {
+function Svg({ children, className = 'h-4 w-4', strokeWidth = '2' }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -15,6 +15,24 @@ function Svg({ children, className = 'h-4 w-4' }) {
     >
       {children}
     </svg>
+  );
+}
+
+export function CheckIcon(props) {
+  return (
+    <Svg strokeWidth="4" {...props}>
+      <path d="m5 13 4 4L19 7" />
+    </Svg>
+  );
+}
+
+/** The mark next to the product name: a summit with a flag */
+export function SummitIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="m2 21 9-13 4 6 2-3 5 10Z" />
+      <path d="M11 8V2l5 2-5 2" />
+    </Svg>
   );
 }
 

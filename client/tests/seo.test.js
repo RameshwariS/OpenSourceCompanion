@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { PRODUCT_NAME } from '../src/config/brand.js';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('homepage includes a unique canonical, social metadata, and product JSON-LD', async () => {
   const html = await read('../dist/index.html');
-  assert.match(html, /<title>OpenSourceCompanion - Discover Open Source Issues and Start Contributing<\/title>/);
+  assert.ok(html.includes(`<title>${PRODUCT_NAME} - Discover Open Source Issues and Start Contributing</title>`));
   assert.match(html, /<meta name="description" content="Find beginner-friendly open-source issues/);
   assert.match(html, /<link rel="canonical" href="https:\/\/opensourcecompanion-fam4\.onrender\.com\/"/);
   assert.match(html, /property="og:image" content="https:\/\/opensourcecompanion-fam4\.onrender\.com\/social-preview\.png"/);
@@ -24,7 +25,7 @@ test('homepage includes a unique canonical, social metadata, and product JSON-LD
 
 test('first contribution guide is prerendered with unique metadata and useful body content', async () => {
   const html = await read('../dist/guides/first-open-source-contribution/index.html');
-  assert.match(html, /<title>How to Make Your First Open-Source Contribution \| OpenSourceCompanion<\/title>/);
+  assert.ok(html.includes(`<title>How to Make Your First Open-Source Contribution | ${PRODUCT_NAME}</title>`));
   assert.match(html, /<link rel="canonical" href="https:\/\/opensourcecompanion-fam4\.onrender\.com\/guides\/first-open-source-contribution"/);
   assert.match(html, /<h1[^>]*>How to make your first open-source contribution<\/h1>/);
   assert.match(html, /Evaluate whether an issue is a good fit/);
@@ -72,4 +73,12 @@ test('private routes and API responses have noindex protections in source config
   assert.match(nginx, /location \/api\//);
   assert.match(nginx, /X-Robots-Tag "noindex, nofollow"/);
   assert.match(nginx, /try_files \$uri \$uri\/ =404;/);
+});
+
+test('every built page uses the product name from the config', async () => {
+  for (const file of ['index.html', 'guides/first-open-source-contribution/index.html', 'llms.txt']) {
+    const text = await read(`../dist/${file}`);
+    assert.ok(text.includes(PRODUCT_NAME), `${file} names the product`);
+    assert.ok(!text.includes('%PRODUCT_NAME%'), `${file} has no placeholder left`);
+  }
 });

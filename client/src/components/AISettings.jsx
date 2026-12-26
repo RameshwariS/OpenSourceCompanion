@@ -7,7 +7,7 @@ import { Skeleton } from './Skeleton';
 
 const NAMES = { openai: 'OpenAI', gemini: 'Google Gemini', anthropic: 'Anthropic Claude' };
 const select =
-  'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 dark:border-slate-700 dark:bg-slate-900';
+  'field mt-1 w-full';
 
 /** AI features need a provider key and a connected GitHub account. This section shows and manages both. */
 export default function AISettings() {
@@ -36,30 +36,30 @@ export default function AISettings() {
   }
 
   return (
-    <section id="ai" className="mt-10 scroll-mt-6 border-t border-slate-200 pt-6 dark:border-slate-800">
-      <h2 className="text-xl font-semibold">AI features</h2>
-      <p className="mt-1 text-sm text-slate-500">
+    <section id="ai" className="mt-10 scroll-mt-6 border-t border-line pt-6">
+      <h2 className="text-xl font-bold">AI features</h2>
+      <p className="mt-1 text-sm text-ink-muted">
         Issue summaries and chat need <strong>both</strong> an AI provider key and a connected GitHub account.
       </p>
 
       {status.isPending && <Skeleton className="mt-3 h-24 w-full" />}
       {status.isError && (
-        <p role="alert" className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p role="alert" className="mt-3 text-sm text-ink-muted">
           We could not check your AI setup.{' '}
           <button type="button" onClick={() => status.refetch()} className="font-medium underline">Try again</button>
         </p>
       )}
       {status.data && (
-        <div className="mt-3 rounded-lg border border-slate-200 px-4 py-2 dark:border-slate-800">
+        <div className="card mt-3 px-4 py-2">
           <AIRequirements status={status.data} showKeyAction={false} />
           {status.data.ready && (
-            <p className="pb-2 text-sm text-emerald-700 dark:text-emerald-400">You are all set. Open any issue to use AI.</p>
+            <p className="pb-2 text-sm text-primary">You are all set. Open any issue to use AI.</p>
           )}
         </div>
       )}
 
-      <h3 className="mt-6 font-semibold">{status.data?.key.configured ? 'Replace your key' : 'Add a provider key'}</h3>
-      <p className="mt-1 text-sm text-slate-500">
+      <h3 className="mt-6 font-bold">{status.data?.key.configured ? 'Replace your key' : 'Add a provider key'}</h3>
+      <p className="mt-1 text-sm text-ink-muted">
         We send one small test request to check the key. It is encrypted before storage and never shown again in full.
       </p>
       <form onSubmit={handleSave} className="mt-4 space-y-3">
@@ -89,20 +89,20 @@ export default function AISettings() {
         />
         <FormField id="llm-api-key" label="API key" type="password" autoComplete="new-password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} maxLength={500} required />
         <div className="flex gap-3">
-          <button type="submit" disabled={busy} className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-60">
+          <button type="submit" disabled={busy} className="btn btn-primary">
             {save.isPending ? 'Checking key…' : 'Validate and save'}
           </button>
           {status.data?.key.configured && (
-            <button type="button" onClick={handleRemove} disabled={busy} className="rounded-md border border-slate-300 px-4 py-2 text-sm disabled:opacity-60 dark:border-slate-700">
+            <button type="button" onClick={handleRemove} disabled={busy} className="btn btn-secondary">
               {remove.isPending ? 'Removing…' : 'Remove key'}
             </button>
           )}
         </div>
         {error && (
-          <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{describeAIError(error).message}</p>
+          <p role="alert" className="notice notice-danger">{describeAIError(error).message}</p>
         )}
-        {!error && save.isSuccess && <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400">Key checked and saved.</p>}
-        {!error && remove.isSuccess && <p role="status" className="text-sm text-slate-600 dark:text-slate-400">Key removed.</p>}
+        {!error && save.isSuccess && <p role="status" className="text-sm text-primary">Key checked and saved.</p>}
+        {!error && remove.isSuccess && <p role="status" className="text-sm text-ink-muted">Key removed.</p>}
       </form>
     </section>
   );

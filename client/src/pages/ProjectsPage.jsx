@@ -9,7 +9,7 @@ import Pagination from '../components/Pagination';
 import EmptyState from '../components/EmptyState';
 import { Skeleton } from '../components/Skeleton';
 
-const field = 'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900';
+const field = 'field mt-1 w-full';
 
 function ProjectFilters({ initial, onSearch }) {
   const [form, setForm] = useState({
@@ -29,7 +29,7 @@ function ProjectFilters({ initial, onSearch }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+    <form onSubmit={submit} className="card p-4">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
           <label htmlFor="q" className="block text-sm font-medium">Search projects</label>
@@ -58,10 +58,10 @@ function ProjectFilters({ initial, onSearch }) {
         </div>
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <button type="submit" className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500">
+        <button type="submit" className="btn btn-primary">
           Search
         </button>
-        <button type="button" onClick={() => onSearch({})} className="text-sm text-slate-500 hover:underline">
+        <button type="button" onClick={() => onSearch({})} className="text-sm text-ink-muted hover:underline">
           Clear filters
         </button>
       </div>
@@ -89,14 +89,14 @@ export default function ProjectsPage() {
     window.scrollTo({ top: 0 });
   };
 
-  const tabClass = (active) => `px-3 py-2 text-sm ${active ? 'border-b-2 border-emerald-500 font-medium' : 'text-slate-500'}`;
+  const tabClass = (active) => `px-3 py-2 text-sm ${active ? 'border-b-2 border-primary font-medium' : 'text-ink-muted'}`;
 
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight">Projects</h1>
+        <h1 className="text-3xl font-extrabold">Projects</h1>
         {canAdd && (
-          <Link to="/projects/new" className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-500">
+          <Link to="/projects/new" className="btn btn-primary px-3 py-1.5">
             + List a project
           </Link>
         )}
@@ -106,7 +106,7 @@ export default function ProjectsPage() {
         <ProjectFilters key={searchParams.toString()} initial={params} onSearch={search} />
       </div>
 
-      <div role="tablist" aria-label="Project lists" className="mt-6 flex gap-1 border-b border-slate-200 dark:border-slate-800">
+      <div role="tablist" aria-label="Project lists" className="mt-6 flex gap-1 border-b border-line">
         <button role="tab" aria-selected={!following} onClick={() => showTab(false)} className={tabClass(!following)}>
           All projects
         </button>
@@ -125,7 +125,7 @@ export default function ProjectsPage() {
         )}
 
         {isError && (
-          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+          <div role="alert" className="notice notice-danger p-4">
             {getErrorMessage(error)}{' '}
             <button onClick={() => refetch()} className="font-medium underline">Try again</button>
           </div>
@@ -133,7 +133,7 @@ export default function ProjectsPage() {
 
         {data && (
           <>
-            <p className="mb-3 text-sm text-slate-500">{data.pagination.totalCount} projects</p>
+            <p className="mb-3 text-sm text-ink-muted">{data.pagination.totalCount} projects</p>
 
             {data.items.length === 0 ? (
               <EmptyState
@@ -141,7 +141,7 @@ export default function ProjectsPage() {
                 description={following ? 'Follow a project and it shows up here.' : hasFilters ? 'Try removing a filter.' : 'Maintainers can list their repositories to get contributors.'}
               >
                 {canAdd && !hasFilters && !following && (
-                  <Link to="/projects/new" className="text-emerald-500 hover:underline">List the first project</Link>
+                  <Link to="/projects/new" className="link">List the first project</Link>
                 )}
               </EmptyState>
             ) : (

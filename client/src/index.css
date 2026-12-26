@@ -1,7 +1,237 @@
 @import "tailwindcss";
+@import "@fontsource-variable/nunito/wght.css";
+@import "@fontsource-variable/inter/wght.css";
 
 /* Enable class-based dark mode: <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Every colour and font in the app comes from here, and a class such as
+ * `bg-surface` is right in both modes, so components need no `dark:` variants.
+ * Tailwind's own palette is switched off on purpose: `bg-slate-200` produces nothing.
+ * tests/theme.test.js checks the WCAG AA contrast of the pairs that are used together.
+ */
+@theme static {
+  --color-*: initial;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Backgrounds, from the page up to things that lie on it */
+  --color-canvas: #faf5e9; /* warm cream */
+  --color-surface: #fffdf7;
+  --color-sunken: #f1eada;
+  --color-sunken-strong: #e3d9c4;
+
+  /* `line` only decorates. Anything you can type in or click needs `line-strong` (3:1) */
+  --color-line: #ddd2bc;
+  --color-line-strong: #857a6b;
+
+  --color-ink: #2a2420; /* dark bark */
+  --color-ink-muted: #5f554c;
+
+  /* Forest green: links, selected things, focus */
+  --color-primary: #1f3d2b;
+  --color-primary-hover: #2f5a40;
+  --color-on-primary: #faf5e9;
+  --color-primary-soft: #e1ebdd;
+  --color-band: #1f3d2b;
+  --color-on-band: #faf5e9;
+
+  /* Trail orange: main actions and progress only. White or cream on it fails AA (3.0 and 2.8),
+     so its text is bark. As a line or as text on cream it needs the darker `accent-strong`. */
+  --color-accent: #e07a2f;
+  --color-accent-hover: #ea914f;
+  --color-on-accent: #2a2420;
+  --color-accent-strong: #a85012;
+  --color-on-accent-strong: #faf5e9;
+
+  --color-warning: #7a5300;
+  --color-warning-soft: #fbeccb;
+  --color-danger: #a3281f;
+  --color-on-danger: #fffdf7;
+  --color-danger-soft: #fbe5df;
+
+  /* Difficulty badges */
+  --color-easy: #1f3d2b;
+  --color-easy-soft: #d8e8d3;
+  --color-medium: #5c3f00;
+  --color-medium-soft: #f6e3b4;
+  --color-hard: #7a2417;
+  --color-hard-soft: #f6d9d0;
+
+  /* Charts. The order keeps neighbours apart for colour-blind readers, so don't reshuffle it. */
+  --color-chart-1: #2f7d3f;
+  --color-chart-2: #7a52b8;
+  --color-chart-3: #b5432f;
+  --color-chart-4: #2f66c0;
+  --color-chart-5: #009688;
+  --color-chart-6: #b27a00;
+  --color-chart-other: #857a6b;
+  --color-heat-1: #98bf9c;
+  --color-heat-2: #659e72;
+  --color-heat-3: #3f7a50;
+  --color-heat-4: #1f3d2b;
+
+  /* Illustrations */
+  --color-contour: #e0d3b6;
+  --color-panda-fur: #c65d2e;
+  --color-panda-dark: #4a2a1e;
+  --color-panda-eye: #2f1b14;
+  --color-panda-light: #fff3df;
+  --color-panda-pack: #3f7a50;
+  --color-panda-roll: #98bf9c;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --color-canvas: #0f1a14; /* deep green-black */
+    --color-surface: #16241c;
+    --color-sunken: #1e3026;
+    --color-sunken-strong: #2a4034;
+
+    --color-line: #2c4035;
+    --color-line-strong: #6f8c7b;
+
+    --color-ink: #f3eddd;
+    --color-ink-muted: #b4bfb2;
+
+    --color-primary: #9ad0ad;
+    --color-primary-hover: #b3dec2;
+    --color-on-primary: #0f1a14;
+    --color-primary-soft: #1d3828;
+    --color-band: #1d3828;
+
+    --color-accent-strong: #f0955a;
+    --color-on-accent-strong: #0f1a14;
+
+    --color-warning: #ebc06a;
+    --color-warning-soft: #33290f;
+    --color-danger: #f4a79b;
+    --color-on-danger: #2a0f0b;
+    --color-danger-soft: #3b1c17;
+
+    --color-easy: #a9dbba;
+    --color-easy-soft: #1d3f2b;
+    --color-medium: #f0cb7c;
+    --color-medium-soft: #3d300f;
+    --color-hard: #f5b3a4;
+    --color-hard-soft: #46221a;
+
+    --color-chart-1: #4ba65e;
+    --color-chart-2: #a98bdb;
+    --color-chart-3: #d86a55;
+    --color-chart-4: #5e93e6;
+    --color-chart-5: #2bb3a3;
+    --color-chart-6: #c8942a;
+    --color-chart-other: #8ea297;
+    --color-heat-1: #2f5a40;
+    --color-heat-2: #4a8660;
+    --color-heat-3: #74b189;
+    --color-heat-4: #adddbc;
+
+    --color-contour: #22382b;
+    --color-panda-dark: #7a4c39;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  /* One clear focus ring everywhere, for people who use a keyboard */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Browsers paint these in their own blue otherwise */
+  input[type="checkbox"] {
+    accent-color: var(--color-primary);
+  }
+
+  ::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The looks that repeat on many screens. Utilities on the same element still win. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* The one main action of a form or screen */
+  .btn-primary {
+    @apply bg-accent text-on-accent hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-surface text-ink hover:bg-sunken;
+  }
+  .btn-sm {
+    @apply px-3 py-1 text-xs;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .field {
+    @apply rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink;
+  }
+  /* Underlined, because green next to bark is too close to tell apart by colour alone */
+  .link {
+    @apply font-medium text-primary underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .notice {
+    @apply rounded-lg p-3 text-sm;
+  }
+  .notice-info {
+    @apply bg-primary-soft text-ink;
+  }
+  .notice-warning {
+    @apply bg-warning-soft text-warning;
+  }
+  .notice-danger {
+    @apply bg-danger-soft text-danger;
+  }
+  .chip {
+    @apply rounded-full bg-sunken px-2.5 py-0.5 text-xs;
+  }
+
+  /*
+   * Contour lines fade out before the text starts. The hero reserves the space: its top and bottom
+   * padding (8rem and 6rem), and everything outside its 48rem wide text column. On small screens
+   * the second gradient has no room left, and only the top and bottom stay.
+   */
+  .hero {
+    @apply relative left-1/2 w-screen -translate-x-1/2 px-4 pt-32 pb-24;
+  }
+  .hero-contours {
+    @apply absolute inset-0 h-full w-full;
+    mask-image:
+      linear-gradient(to bottom, black, transparent 7rem, transparent calc(100% - 5rem), black),
+      linear-gradient(to right, black, transparent calc(50% - 25rem), transparent calc(50% + 25rem), black);
+  }
+}
 
 /* Text written on GitHub or by an AI, rendered by components/Markdown.jsx */
 @layer components {
@@ -44,33 +274,33 @@
     @apply -ml-5 list-none;
   }
   .markdown a {
-    @apply text-emerald-700 underline dark:text-emerald-400;
+    @apply text-primary underline;
   }
   .markdown blockquote {
-    @apply border-l-4 border-slate-300 pl-3 text-slate-600 dark:border-slate-700 dark:text-slate-400;
+    @apply border-l-4 border-line-strong pl-3 text-ink-muted;
   }
   .markdown hr {
-    @apply border-slate-200 dark:border-slate-800;
+    @apply border-line;
   }
   .markdown img {
     @apply max-h-[32rem] max-w-full rounded;
   }
   .markdown code {
-    @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-800;
+    @apply rounded bg-sunken px-1 py-0.5 font-mono text-[0.85em];
   }
   /* Code keeps its line breaks and scrolls inside its own box, so the page never scrolls sideways */
   .markdown pre {
-    @apply max-h-[32rem] overflow-auto rounded-md bg-slate-100 p-3 text-xs leading-normal dark:bg-slate-900;
+    @apply max-h-[32rem] overflow-auto rounded-lg bg-sunken p-3 font-mono text-xs leading-normal;
     overflow-wrap: normal;
   }
   .markdown pre code {
     @apply bg-transparent p-0 text-[1em];
   }
   .markdown :is(th, td) {
-    @apply border border-slate-200 px-3 py-1.5 text-left dark:border-slate-700;
+    @apply border border-line px-3 py-1.5 text-left;
     overflow-wrap: normal;
   }
   .markdown th {
-    @apply bg-slate-50 font-semibold dark:bg-slate-900;
+    @apply bg-sunken font-semibold;
   }
 }

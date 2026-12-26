@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
+import EmptyState from '../components/EmptyState';
 
 export default function NotFoundPage() {
   return (
-    <div className="py-20 text-center">
-      <h1 className="text-4xl font-bold">404</h1>
-      <p className="mt-2 text-slate-600 dark:text-slate-400">That page doesn't exist.</p>
-      <Link to="/" className="mt-6 inline-block text-emerald-500 hover:underline">
-        Back to home
-      </Link>
+    <div className="mx-auto max-w-xl">
+      <EmptyState heading="h1" title="We couldn’t find that page" description="The link may be old, or the address may have a typo.">
+        <Link to="/" className="btn btn-primary">
+          Back to home
+        </Link>
+      </EmptyState>
     </div>
   );
 }

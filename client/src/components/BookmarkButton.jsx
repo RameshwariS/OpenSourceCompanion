@@ -21,8 +21,8 @@ export default function BookmarkButton({ issue }) {
       aria-pressed={bookmarked}
       className={`rounded-md border px-3 py-1 text-xs disabled:opacity-60 ${
         bookmarked
-          ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-          : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
+          ? 'border-primary bg-primary-soft text-primary'
+          : 'border-line-strong bg-surface hover:bg-sunken'
       }`}
     >
       {bookmarked ? 'Bookmarked' : 'Bookmark'}

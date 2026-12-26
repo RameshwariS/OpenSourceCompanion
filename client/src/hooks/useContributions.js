@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as api from '../api/contributions';
+import { STATUS_SUCCESS } from '../constants/contribution';
 import { useToast } from '../context/ToastContext';
 import { getErrorMessage } from '../utils/getErrorMessage';
 import { invalidateIssueData } from './invalidate';
@@ -14,7 +15,7 @@ export function useTrackIssue() {
   return useMutation({
     mutationFn: api.trackIssue,
     onSuccess: () => {
-      toast.success('Issue added to your contributions');
+      toast.success('Issue added to your contributions. You are at the trailhead.');
       return invalidateIssueData(queryClient);
     },
     onError: (err) => toast.error(getErrorMessage(err)),
@@ -34,6 +35,10 @@ export function useUpdateContribution() {
         old?.map((c) => (c.id === id ? { ...c, ...changes } : c)),
       );
       return { previous };
+    },
+    // Here and not in the card: the card has already moved to another column by now
+    onSuccess: (_data, { status }) => {
+      if (STATUS_SUCCESS[status]) toast.success(STATUS_SUCCESS[status], { celebrate: true });
     },
     onError: (err, vars, context) => {
       queryClient.setQueryData(['contributions'], context?.previous);

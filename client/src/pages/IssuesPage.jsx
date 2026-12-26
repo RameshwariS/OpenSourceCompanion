@@ -41,8 +41,8 @@ function IssuesView() {
 
   return (
     <section>
-      <h1 className="text-2xl font-bold tracking-tight">Explore issues</h1>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <h1 className="text-3xl font-extrabold">Explore issues</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Found one you like? Read its discussion and ask the maintainers before you start. No assignee does not mean that nobody is working on it.
       </p>
       <div className="mt-6">
@@ -52,12 +52,12 @@ function IssuesView() {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <ActiveFilters params={params} onSearch={search} />
-        <label className="flex items-center gap-2 text-sm text-slate-500">
+        <label className="flex items-center gap-2 text-sm text-ink-muted">
           Sort by
           <select
             value={params.sort ?? 'updated'}
             onChange={(e) => search({ ...withoutParams(params, 'sort'), ...(e.target.value !== 'updated' && { sort: e.target.value }) })}
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="field px-2 py-1"
           >
             {SORTS.map((s) => (
               <option key={s.value} value={s.value}>{s.label}</option>
@@ -76,7 +76,7 @@ function IssuesView() {
         )}
 
         {isError && (
-          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+          <div role="alert" className="notice notice-danger p-4">
             {getErrorMessage(error)}{' '}
             <button onClick={() => refetch()} className="font-medium underline">
               Try again
@@ -87,7 +87,7 @@ function IssuesView() {
         {data && (
           <>
             {data.stale && (
-              <p className="mb-3 rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+              <p className="notice notice-warning mb-3">
                 GitHub is rate-limiting us right now, so these results may be slightly out of date.
               </p>
             )}
@@ -107,7 +107,7 @@ function IssuesView() {
                       <>
                         <BookmarkButton issue={issue} />
                         {issue.contribution && (
-                          <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                          <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs text-primary">
                             Tracking: {STATUS_LABEL[issue.contribution.status]}
                           </span>
                         )}
@@ -120,7 +120,7 @@ function IssuesView() {
 
             <Pagination page={data.pagination.page} totalPages={data.pagination.totalPages} onChange={goToPage} />
             {starsFiltered && data.pagination.totalPages > 1 && (
-              <p className="mt-2 text-center text-xs text-slate-500">These are GitHub’s pages from before the star filter, so some have few or no issues.</p>
+              <p className="mt-2 text-center text-xs text-ink-muted">These are GitHub’s pages from before the star filter, so some have few or no issues.</p>
             )}
           </>
         )}
@@ -130,7 +130,7 @@ function IssuesView() {
 }
 
 const suggestion =
-  'rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800';
+  'btn btn-secondary px-3 py-1.5';
 
 // An empty page has two very different causes, and each needs its own next step
 function NoResults({ data, params, starsFiltered, onSearch, onPage }) {

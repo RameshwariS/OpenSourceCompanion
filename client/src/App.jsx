@@ -27,7 +27,7 @@ export default function App() {
   return (
     <>
       <RouteSeo />
-      <Suspense fallback={<p className="py-20 text-center text-slate-500">Loading page…</p>}>
+      <Suspense fallback={<p className="py-20 text-center text-ink-muted">Loading page…</p>}>
         <Routes>
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />

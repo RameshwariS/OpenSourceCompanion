@@ -4,24 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>OpenSourceCompanion - Discover Open Source Issues and Start Contributing</title>
-    <meta name="description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion." />
+    <title>%PRODUCT_NAME% - Discover Open Source Issues and Start Contributing</title>
+    <meta name="description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with %PRODUCT_NAME%." />
     <link rel="canonical" href="https://opensourcecompanion-fam4.onrender.com/" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="OpenSourceCompanion" />
-    <meta property="og:title" content="OpenSourceCompanion - Discover Open Source Issues and Start Contributing" />
-    <meta property="og:description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion." />
+    <meta property="og:site_name" content="%PRODUCT_NAME%" />
+    <meta property="og:title" content="%PRODUCT_NAME% - Discover Open Source Issues and Start Contributing" />
+    <meta property="og:description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with %PRODUCT_NAME%." />
     <meta property="og:url" content="https://opensourcecompanion-fam4.onrender.com/" />
     <meta property="og:image" content="https://opensourcecompanion-fam4.onrender.com/social-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="OpenSourceCompanion - Discover Open Source Issues and Start Contributing" />
-    <meta name="twitter:description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion." />
+    <meta name="twitter:title" content="%PRODUCT_NAME% - Discover Open Source Issues and Start Contributing" />
+    <meta name="twitter:description" content="Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with %PRODUCT_NAME%." />
     <meta name="twitter:image" content="https://opensourcecompanion-fam4.onrender.com/social-preview.png" />
     <script id="initial-home-jsonld" type="application/ld+json">
-      [{"@context":"https://schema.org","@type":"WebSite","name":"OpenSourceCompanion","url":"https://opensourcecompanion-fam4.onrender.com/","description":"Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with OpenSourceCompanion."},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenSourceCompanion","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://opensourcecompanion-fam4.onrender.com/","description":"A platform that helps beginners discover GitHub issues, track open-source contributions, and review GitHub pull-request activity."}]
+      [{"@context":"https://schema.org","@type":"WebSite","name":"%PRODUCT_NAME%","url":"https://opensourcecompanion-fam4.onrender.com/","description":"Find beginner-friendly open-source issues, discover GitHub projects, track contributions, and monitor your pull requests with %PRODUCT_NAME%."},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"%PRODUCT_NAME%","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://opensourcecompanion-fam4.onrender.com/","description":"A platform that helps beginners discover GitHub issues, track open-source contributions, and review GitHub pull-request activity."}]
     </script>
     <!-- Apply the saved theme before React loads, to avoid a white flash in dark mode -->
     <script>
@@ -32,27 +32,28 @@
       })();
     </script>
   </head>
-  <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <body class="bg-canvas text-ink">
     <div id="root">
-      <main class="mx-auto max-w-6xl px-4 py-16 text-slate-900 dark:text-slate-100">
+      <main class="mx-auto max-w-6xl px-4 py-16">
         <header class="mx-auto max-w-3xl text-center">
-          <p class="font-semibold text-emerald-700 dark:text-emerald-400">Open Source Companion</p>
-          <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">Find beginner-friendly open-source issues and track your contributions</h1>
-          <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">OpenSourceCompanion helps new contributors find approachable GitHub issues, understand estimated difficulty, and keep their open-source work organized.</p>
-          <p class="mt-6"><a class="font-semibold text-emerald-700 underline dark:text-emerald-400" href="/issues">Browse open-source issues</a></p>
+          <p class="font-semibold text-primary">%PRODUCT_NAME%</p>
+          <h1 class="mt-5 text-4xl font-extrabold sm:text-5xl">Find beginner-friendly open-source issues and track your contributions</h1>
+          <p class="mx-auto mt-6 max-w-xl text-lg text-ink-muted">A big repository can feel like unknown territory. We help you find an issue that fits, understand the project around it, and get your first PR merged, one step at a time.</p>
+          <p class="mt-6"><a class="link" href="/issues">Browse open-source issues</a></p>
+          <p class="mt-6 text-sm text-ink-muted">Difficulty is our estimate from issue labels, not a guarantee about the work.</p>
         </header>
         <section class="mx-auto mt-16 max-w-5xl">
-          <h2 class="text-2xl font-bold">A clearer path to your first contribution</h2>
-          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <article><h3 class="font-semibold">Discover approachable issues</h3><p class="mt-2 text-slate-600 dark:text-slate-400">Filter GitHub issues by language, labels, repository, and estimated difficulty. Difficulty is a helpful estimate based on issue labels, not a guarantee.</p></article>
-            <article><h3 class="font-semibold">Track your contribution work</h3><p class="mt-2 text-slate-600 dark:text-slate-400">Save issues and organize the work you take on in a contribution board, from discovery through review and completion.</p></article>
-            <article><h3 class="font-semibold">Connect with GitHub</h3><p class="mt-2 text-slate-600 dark:text-slate-400">Sign in with GitHub to personalize recommendations and see verified pull-request activity associated with your account.</p></article>
-          </div>
+          <h2 class="text-3xl font-extrabold">How it works</h2>
+          <ol class="mt-6 grid gap-6 md:grid-cols-3">
+            <li><h3 class="text-xl font-bold">Trailhead</h3><p class="font-medium">Pick an issue</p><p class="mt-2 text-ink-muted">Sign in with GitHub and add your skills in Settings. Then browse recommendations, or search by language, label and difficulty.</p></li>
+            <li><h3 class="text-xl font-bold">Base camp</h3><p class="font-medium">Open a PR</p><p class="mt-2 text-ink-muted">See what to check before you start, ask AI about the issue with your own key, and keep notes on your board. The work itself happens in the project’s repository.</p></li>
+            <li><h3 class="text-xl font-bold">Summit</h3><p class="font-medium">Get it merged</p><p class="mt-2 text-ink-muted">Follow the review on your pull requests page. Merged PRs show up on your profile.</p></li>
+          </ol>
         </section>
         <section class="mx-auto mt-16 max-w-3xl">
-          <h2 class="text-2xl font-bold">How it works</h2>
-          <ol class="mt-4 list-decimal space-y-2 pl-6 text-slate-600 dark:text-slate-400"><li>Connect your GitHub account and choose your skills.</li><li>Explore issues and compare labels, project context, and estimated difficulty.</li><li>Save an issue, contribute in the project’s own repository, and track your progress.</li><li>Review GitHub activity and pull requests from your personal workspace.</li></ol>
-          <p class="mt-6"><a class="font-semibold text-emerald-700 underline" href="/guides/first-open-source-contribution">Read the guide to making your first open-source contribution</a></p>
+          <h2 class="text-3xl font-extrabold">A guided workflow on top of GitHub issue discovery</h2>
+          <p class="mt-4 text-ink-muted">GitHub search helps you locate issues. %PRODUCT_NAME% adds beginner-focused filters, estimated difficulty, skill-based recommendations, and a place to follow your own work from a saved issue through pull-request review.</p>
+          <p class="mt-6"><a class="link" href="/guides/first-open-source-contribution">Read the guide to making your first open-source contribution</a></p>
         </section>
       </main>
     </div>
