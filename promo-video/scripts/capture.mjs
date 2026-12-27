@@ -41,7 +41,7 @@ const jobs = Object.keys(SIZES).flatMap((k) => Object.entries({
     await save(`home-${k}`, p, { fullPage: true });
     await save(`header-${k}`, p.locator('header'));
   },
-  guide: async () => save(`guide-${k}`, await open(k, '/guides/first-open-source-contribution', 'article'), { fullPage: true }),
+  guide: async () => save(`guide-${k}`, await open(k, '/guides/first-open-source-contribution/', 'article'), { fullPage: true }),
   form: async () => {
     // The filter form, step by step
     const p = await open(k, '/issues?difficulty=', 'main form');
@@ -120,7 +120,11 @@ const jobs = Object.keys(SIZES).flatMap((k) => Object.entries({
   },
 }).filter(([name]) => !ONLY || ONLY.includes(name)).map(([, job]) => job));
 const results = await Promise.allSettled(jobs.map((job) => job()));
-results.forEach((r, i) => r.status === 'rejected' && console.log('job', i, 'failed:', r.reason.message.slice(0, 300)));
+for (const [i, r] of results.entries()) {
+  if (r.status === 'fulfilled') continue;
+  console.error('job', i, 'failed:', String(r.reason?.message ?? r.reason).slice(0, 300));
+  process.exitCode = 1; // the other captures are still saved, but the footage is incomplete
+}
 await browser.close();
 await writeFile(`${OUT}sizes.json`, JSON.stringify(sizes, null, 1));
 console.log(Object.keys(sizes).length, 'captures');
