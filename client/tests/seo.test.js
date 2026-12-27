@@ -26,7 +26,7 @@ test('homepage includes a unique canonical, social metadata, and product JSON-LD
 test('first contribution guide is prerendered with unique metadata and useful body content', async () => {
   const html = await read('../dist/guides/first-open-source-contribution/index.html');
   assert.ok(html.includes(`<title>How to Make Your First Open-Source Contribution | ${PRODUCT_NAME}</title>`));
-  assert.match(html, /<link rel="canonical" href="https:\/\/opensourcecompanion-fam4\.onrender\.com\/guides\/first-open-source-contribution"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/opensourcecompanion-fam4\.onrender\.com\/guides\/first-open-source-contribution\/"/);
   assert.match(html, /<h1[^>]*>How to make your first open-source contribution<\/h1>/);
   assert.match(html, /Evaluate whether an issue is a good fit/);
   assert.match(html, /application\/ld\+json/);
@@ -43,12 +43,22 @@ test('sitemap and robots contain only intended public canonical paths', async ()
   const robots = await read('../dist/robots.txt');
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), [
     'https://opensourcecompanion-fam4.onrender.com/',
-    'https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution',
+    'https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution/',
   ]);
   assert.match(robots, /^User-agent: \*\nAllow: \/\n/m);
   assert.match(robots, /Sitemap: https:\/\/opensourcecompanion-fam4\.onrender\.com\/sitemap\.xml/);
   for (const loc of [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])) {
     assert.doesNotMatch(loc, /login|register|dashboard|settings|\?/);
+  }
+});
+
+test('links to the guide end in a slash', async () => {
+  // Static hosts serve the prerendered page only there. Without the slash, Render answers with the homepage.
+  for (const file of ['index.html', 'llms.txt', 'sitemap.xml', 'guides/first-open-source-contribution/index.html']) {
+    assert.doesNotMatch(await read(`../dist/${file}`), /guides\/first-open-source-contribution(?!\/)/, file);
+  }
+  for (const page of ['HomePage', 'DashboardPage', 'FirstContributionGuidePage']) {
+    assert.doesNotMatch(await read(`../src/pages/${page}.jsx`), /guides\/first-open-source-contribution(?!\/)/, page);
   }
 });
 

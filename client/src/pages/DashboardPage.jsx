@@ -33,7 +33,7 @@ function FirstSteps() {
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link to="/issues" className="btn btn-primary">Find an issue</Link>
-          <Link to="/guides/first-open-source-contribution" className="btn btn-secondary">Read the guide</Link>
+          <Link to="/guides/first-open-source-contribution/" className="btn btn-secondary">Read the guide</Link>
         </div>
       </div>
     </section>

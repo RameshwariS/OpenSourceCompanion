@@ -13,7 +13,7 @@ if (!js) throw new Error('Could not find the Vite entry script in dist/index.htm
 const origin = 'https://opensourcecompanion-fam4.onrender.com';
 const title = `How to Make Your First Open-Source Contribution | ${PRODUCT_NAME}`;
 const description = 'A practical beginner’s guide to choosing a project, evaluating a first issue, preparing a small change, and following it through review.';
-const url = `${origin}/guides/first-open-source-contribution`;
+const url = `${origin}/guides/first-open-source-contribution/`;
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

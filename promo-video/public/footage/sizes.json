@@ -1,0 +1,222 @@
+{
+ "home-d": [
+  1024,
+  2351
+ ],
+ "header-d": [
+  1024,
+  57
+ ],
+ "guide-d": [
+  1024,
+  1939
+ ],
+ "results-d": [
+  1024,
+  1082
+ ],
+ "guide-m": [
+  412,
+  2763
+ ],
+ "form0-d": [
+  1024,
+  421
+ ],
+ "form-d-points": {
+  "language": [
+   187,
+   246
+  ],
+  "difficulty": [
+   512,
+   246
+  ],
+  "search": [
+   73,
+   334
+  ]
+ },
+ "form1-d": [
+  1024,
+  421
+ ],
+ "form2-d": [
+  1024,
+  421
+ ],
+ "results-m": [
+  412,
+  1614
+ ],
+ "home-m": [
+  412,
+  3675
+ ],
+ "header-m": [
+  412,
+  57
+ ],
+ "card-interested-m": [
+  262,
+  233
+ ],
+ "col-planning-m": [
+  288,
+  291
+ ],
+ "col-working-m": [
+  288,
+  291
+ ],
+ "col-pr_opened-m": [
+  288,
+  291
+ ],
+ "col-changes_requested-m": [
+  288,
+  291
+ ],
+ "col-merged-m": [
+  288,
+  291
+ ],
+ "form0-m": [
+  412,
+  582
+ ],
+ "form-m-points": {
+  "language": [
+   206,
+   286
+  ],
+  "difficulty": [
+   206,
+   363
+  ],
+  "search": [
+   73,
+   495
+  ]
+ },
+ "col-closed-m": [
+  288,
+  291
+ ],
+ "card-m-offset": [
+  13,
+  45
+ ],
+ "form1-m": [
+  412,
+  582
+ ],
+ "form2-m": [
+  412,
+  582
+ ],
+ "card-working-m": [
+  262,
+  233
+ ],
+ "col-interested-m": [
+  288,
+  291
+ ],
+ "card-pr_opened-m": [
+  262,
+  233
+ ],
+ "card-merged-m": [
+  262,
+  233
+ ],
+ "ready-m": [
+  380,
+  436
+ ],
+ "ready-d": [
+  768,
+  322
+ ],
+ "full-interested-m": [
+  288,
+  291
+ ],
+ "full-working-m": [
+  288,
+  291
+ ],
+ "full-pr_opened-m": [
+  288,
+  291
+ ],
+ "full-merged-m": [
+  288,
+  291
+ ],
+ "card-interested-d": [
+  262,
+  233
+ ],
+ "full-interested-d": [
+  288,
+  291
+ ],
+ "col-planning-d": [
+  288,
+  291
+ ],
+ "col-working-d": [
+  288,
+  291
+ ],
+ "col-pr_opened-d": [
+  288,
+  291
+ ],
+ "col-changes_requested-d": [
+  288,
+  291
+ ],
+ "col-merged-d": [
+  288,
+  291
+ ],
+ "col-closed-d": [
+  288,
+  291
+ ],
+ "card-d-offset": [
+  13,
+  45
+ ],
+ "card-working-d": [
+  262,
+  233
+ ],
+ "full-working-d": [
+  288,
+  291
+ ],
+ "col-interested-d": [
+  288,
+  291
+ ],
+ "card-pr_opened-d": [
+  262,
+  233
+ ],
+ "full-pr_opened-d": [
+  288,
+  291
+ ],
+ "card-merged-d": [
+  262,
+  233
+ ],
+ "full-merged-d": [
+  288,
+  291
+ ]
+}
