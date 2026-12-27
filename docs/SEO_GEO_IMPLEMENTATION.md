@@ -11,7 +11,7 @@ The initial state and prioritized findings are recorded in [SEO_GEO_AUDIT.md](SE
 - The app remains React + Vite + React Router and continues to deploy as a static nginx frontend. No SSR framework or metadata dependency was added.
 - `Seo` manages document title, description, robots, canonical, Open Graph, Twitter Card, and optional JSON-LD during client navigation. It upserts one element per key, uses a fixed production origin for canonical URLs, rejects unsafe canonical path input, and supplies fallbacks for missing title/description values.
 - The landing page carries useful static fallback HTML and WebSite + SoftwareApplication JSON-LD in `client/index.html`. React then renders the app and applies matching metadata.
-- The first-contribution guide is prerendered at build time to `dist/guides/first-open-source-contribution/index.html`; crawlers receive the article body, page-specific metadata, canonical, social cards, and BreadcrumbList before running JavaScript. React takes over the same route when JavaScript loads.
+- The first-contribution guide is prerendered at build time to `dist/guides/first-open-source-contribution/index.html`; crawlers receive the article body, page-specific metadata, canonical, social cards, and BreadcrumbList before running JavaScript. React takes over the same route when JavaScript loads. Its canonical address ends in `/`: the production host (a Render static site) serves the prerendered file there, and answers the address without the slash with the homepage.
 - Public page metadata is unique. The guide has an Article-style social type; the homepage is a website. Issue detail titles may use the GitHub issue title, but issue pages remain `noindex` because their URLs and content are volatile and currently client-fetched.
 - User-generated issue text is rendered by React as Markdown without raw HTML. It is not embedded in dynamic JSON-LD.
 
@@ -21,7 +21,7 @@ The homepage describes the actual product with `WebSite` and `SoftwareApplicatio
 
 ## Sitemap, robots, and public/private boundaries
 
-- `client/public/sitemap.xml` contains only `/` and `/guides/first-open-source-contribution`; it has no last-modified values because reliable dates are not available.
+- `client/public/sitemap.xml` contains only `/` and `/guides/first-open-source-contribution/`; it has no last-modified values because reliable dates are not available.
 - `robots.txt` allows crawling so bots can see public content and route-level `noindex` instructions; it points to the production sitemap. It does not confuse crawl blocking with removal from indexing.
 - `/issues` and issue-detail paths are public product features but marked `noindex,follow`; filter parameters are omitted from the sitemap and do not receive canonicals.
 - Login, registration, dashboard, saved work, contribution records, settings, profiles, projects, organizations, recommendations, and pull-request workspaces remain outside the sitemap and receive `noindex` metadata/headers. The frontend and API authentication policy is unchanged.
@@ -48,7 +48,7 @@ The homepage consistently identifies the product (named once, in `client/src/con
 
 From `client/`, run `npm ci`, `npm run build`, `npm test`, and `npm run lint`. Build runs `scripts/prerender-guide.mjs`; SEO smoke tests validate the generated home/guide metadata, JSON-LD, sitemap, robots file, private-route policy, 404 rule, and share image dimensions. `npm test` then runs the component tests. From `server/`, run `npm ci`, `npm run lint`, and `npm test` for backend changes. For deployment, build the frontend image so nginx receives updated static metadata and prerendered guide output.
 
-After deployment, manually check `/`, `/guides/first-open-source-contribution`, `/robots.txt`, `/sitemap.xml`, and `/social-preview.png`; verify unknown paths return 404 and private paths return `X-Robots-Tag: noindex`. Use Search Console and Bing Webmaster Tools to submit the sitemap, Schema.org Validator or Rich Results Test for JSON-LD, PageSpeed Insights/Lighthouse for live Core Web Vitals, and social sharing debuggers for link previews. These external services and actual indexing/rankings were not verified during implementation.
+After deployment, manually check `/`, `/guides/first-open-source-contribution/`, `/robots.txt`, `/sitemap.xml`, and `/social-preview.png`; verify unknown paths return 404 and private paths return `X-Robots-Tag: noindex`. Use Search Console and Bing Webmaster Tools to submit the sitemap, Schema.org Validator or Rich Results Test for JSON-LD, PageSpeed Insights/Lighthouse for live Core Web Vitals, and social sharing debuggers for link previews. These external services and actual indexing/rankings were not verified during implementation.
 
 ## Remaining opportunities
 

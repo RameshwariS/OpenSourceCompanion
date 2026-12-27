@@ -7,7 +7,7 @@ The product adds beginner-oriented filters, skill-based issue recommendations, c
 ## Public pages
 - Homepage: https://opensourcecompanion-fam4.onrender.com/
 - Browse issues: https://opensourcecompanion-fam4.onrender.com/issues
-- First contribution guide: https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution
+- First contribution guide: https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution/
 - Project source and setup: https://github.com/RameshwariS/OpenSourceCompanion
 
 Authenticated dashboards, settings, contribution records, and user workspaces are private and are not public documentation pages.

@@ -138,7 +138,7 @@ export default function HomePage() {
           insights.
         </p>
         <p className="mt-5">
-          <Link to="/guides/first-open-source-contribution" className="link">Read the guide to making your first open-source contribution</Link>
+          <Link to="/guides/first-open-source-contribution/" className="link">Read the guide to making your first open-source contribution</Link>
         </p>
       </section>
 

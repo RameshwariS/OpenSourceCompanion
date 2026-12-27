@@ -2,7 +2,7 @@
 
 > A platform that helps beginners find their first open-source contribution, track their progress, and showcase verified GitHub activity.
 
-OpenSourceCompanion adds beginner-focused discovery and contribution tracking around public GitHub issues. Contributors can filter issues by language, repository, labels, and estimated difficulty; save work to a Kanban tracker; and review GitHub-linked pull-request activity. Difficulty is an estimate based on labels, and contribution work still takes place in each project’s own repository. See the [first contribution guide](https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution) for an actionable getting-started walkthrough.
+OpenSourceCompanion adds beginner-focused discovery and contribution tracking around public GitHub issues. Contributors can filter issues by language, repository, labels, and estimated difficulty; save work to a Kanban tracker; and review GitHub-linked pull-request activity. Difficulty is an estimate based on labels, and contribution work still takes place in each project’s own repository. See the [first contribution guide](https://opensourcecompanion-fam4.onrender.com/guides/first-open-source-contribution/) for an actionable getting-started walkthrough.
 
 ## Problem
 

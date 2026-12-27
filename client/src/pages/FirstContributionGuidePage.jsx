@@ -4,7 +4,7 @@ import { PRODUCT_NAME } from '../config/brand';
 
 const title = `How to Make Your First Open-Source Contribution | ${PRODUCT_NAME}`;
 const description = 'A practical beginner’s guide to choosing a project, evaluating a first issue, preparing a small change, and following it through review.';
-const path = '/guides/first-open-source-contribution';
+const path = '/guides/first-open-source-contribution/';
 
 export default function FirstContributionGuidePage() {
   const breadcrumb = {
