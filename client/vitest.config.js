@@ -8,6 +8,6 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['tests/**/*.test.jsx'],
     setupFiles: ['tests/setup.js'],
-    env: { VITE_API_URL: '' }, // a developer's own .env must not change the results
+    env: { VITE_API_URL: '', VITE_UMAMI_WEBSITE_ID: '' }, // a developer's own .env must not change the results
   },
 });
